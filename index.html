@@ -2025,6 +2025,29 @@ body.light-mode #content #tool-poses.ps-full{background:#f4f4f4}
 #content .ps-full .ps-stage{flex:none;height:58vh}
 #content #tool-poses .ps-set .els-btn{height:40px}
 }
+/* Prompt builder */
+#content #tool-prompt .ps-set .els-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;height:auto;margin:0;padding:0 13px;font-size:13px;text-decoration:none}
+#content #tool-prompt .els-btn[aria-pressed=true]{border-color:#1a6fd1!important;background:#1a6fd1!important;color:#fff!important}
+#content #tool-prompt .els-card{margin-bottom:12px}
+#content .pr-kinds{margin-bottom:12px}
+#content .pr-f{display:block;min-width:0;margin:0;font-size:12px;text-align:right}
+#content .pr-f>span{display:block;text-align:right!important;margin:0 0 5px;opacity:.85}
+#content .pr-f>.els-in{display:block;width:100%;box-sizing:border-box;margin:0}
+#content #pr-idea{height:84px;min-height:60px;resize:vertical}
+#content .pr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#content .pr-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+#content .pr-small{margin-top:12px}
+#content #pr-out{display:block;width:100%;box-sizing:border-box;min-height:150px;margin:0;font:14px/1.75 "Segoe UI",Tahoma,Arial,sans-serif;resize:vertical;overflow:auto}
+#content #pr-out[dir=ltr]{text-align:left}#content #pr-out[dir=rtl]{text-align:right}
+#content .pr-pose{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:1px solid #1a6fd1;border-radius:9px;font-size:13px}
+#content .pr-pose .els-btn{height:32px;margin:0;padding:0 12px}
+#content .pr-pose small{text-align:right!important;flex:1 1 100%;font-size:12px;opacity:.8}
+#content .pr-row{position:relative;margin:0 0 8px}
+#content .pr-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;box-sizing:border-box;margin:0;padding:10px 12px 10px 38px;border:1px solid #3a3a3a;border-radius:9px;background:#1b1b1b;font:13px/1.6 "Segoe UI",Tahoma,Arial,sans-serif;text-align:start;cursor:pointer}
+#content .pr-text:hover{border-color:#2385f5}
+body.light-mode #content .pr-text{border-color:#ccc;background:#f6f6f6}
+#content .pr-row .ps-x{top:8px;left:8px}
+@media(max-width:860px){#content .pr-two{grid-template-columns:1fr}#content .pr-fields{grid-template-columns:1fr 1fr}}
 /* Glass cards */
 #content .all-shortcuts-box,#content .tp-menu,#content .els-card,#content #sec-panel{border-color:#ffffff24;background:linear-gradient(150deg,#ffffff14,#ffffff07);box-shadow:inset 0 1px 0 #ffffff14,0 8px 26px #0006;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
 body #content .sort-col dl.sortsite.sec{background:color-mix(in srgb,var(--c) 17%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
@@ -2327,6 +2350,7 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
   <a href="#tools-sizes"><i>📐</i><span>المقاسات</span></a>
   <a href="#tools-colors"><i>🎨</i><span>الألوان</span></a>
   <a href="#tools-fonts"><i>✍️</i><span>تجربة الخطوط</span></a>
+  <a href="#tools-prompt"><i>✨</i><span>برومبت</span></a>
   <a href="#tools-poses"><i>🧍</i><span>مجسمات 3D</span></a>
   <a href="#tools-qr"><i>🔗</i><span>مولّد QR</span></a>
   <a href="#tools-occasions"><i>🎉</i><span>المناسبات</span></a>
@@ -2449,6 +2473,25 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
   </div>
 </section>
 
+<section id="tool-prompt" class="tp-tool"><h2>برومبت للذكاء الاصطناعي</h2><p class="tp-hint">اكتب فكرتك واختار الشكل، والبرومبت بيتكتب لوحده تحت.</p>
+  <div class="els-card">
+    <div id="pr-kinds" class="ps-set pr-kinds" role="group" aria-label="نوع الشغل"></div>
+    <div id="pr-pose" class="pr-pose" hidden><span id="pr-pose-name"></span><button id="pr-pose-x" class="els-btn" type="button">شيلها</button><small>نزّل صورة المجسم من أداة "مجسمات 3D" وارفعها مع البرومبت.</small></div>
+    <label class="pr-f pr-wide"><span>الفكرة</span><textarea id="pr-idea" class="els-in" dir="auto" maxlength="1500" placeholder="مثال: شاب مصري ماسك كوباية قهوة وبيضحك"></textarea></label>
+    <div class="pr-two"><label class="pr-f"><span>الكلام اللي يتكتب في الصورة (اختياري)</span><input id="pr-text" class="els-in" type="text" dir="auto" maxlength="200" placeholder="مثال: خصم 50%"></label><label class="pr-f"><span>الألوان (اختياري)</span><input id="pr-colors" class="els-in" type="text" dir="auto" maxlength="200" placeholder="مثال: أزرق وأبيض"></label></div>
+    <div id="pr-fields" class="pr-fields"></div>
+    <div class="ps-set pr-small"><button id="pr-luck" class="els-btn" type="button">اختارلي شكل</button><button id="pr-clear" class="els-btn" type="button">امسح الكل</button></div>
+  </div>
+  <div class="els-card">
+    <div id="pr-lang" class="tp-tabs" role="tablist" aria-label="لغة البرومبت"><button class="tp-tab" type="button" role="tab" data-l="en">English</button><button class="tp-tab" type="button" role="tab" data-l="ar">عربي</button></div>
+    <textarea id="pr-out" class="els-in" spellcheck="false" aria-label="البرومبت"></textarea>
+    <div class="ps-set pr-small"><button id="pr-copy" class="els-btn tp-main" type="button">انسخ البرومبت</button><button id="pr-save" class="els-btn" type="button">احفظه عندي</button><button id="pr-again" class="els-btn" type="button" hidden>ارجع للاختيارات</button></div>
+    <div id="pr-go" class="ps-set pr-small"><span>انسخ وافتح:</span><a class="els-btn" target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPT</a><a class="els-btn" target="_blank" rel="noopener" href="https://gemini.google.com/app">Gemini</a><a class="els-btn" target="_blank" rel="noopener" href="https://labs.google/fx/tools/flow">Flow</a></div>
+    <p class="tp-note">الفكرة بتتكتب زي ما كتبتها. لو كتبتها بالعربي، ChatGPT وGemini بيفهموها عادي.</p>
+  </div>
+  <div id="pr-saved" class="els-card" hidden><h3>برومبتاتي</h3><div id="pr-list"></div></div>
+</section>
+
 <section id="tool-poses" class="tp-tool"><h2>مجسمات 3D</h2><p class="tp-hint">حرّك الشخصية بإيدك، ظبّط الزاوية والنور، ونزّلها صورة شفافة لتصميمك.</p>
   <p id="ps-no" class="tp-note" hidden>المتصفح ده مش مشغّل الرسم ثلاثي الأبعاد (WebGL). جرّب كروم أو إيدج محدّث.</p>
   <div id="ps-app" class="ps-app">
@@ -2459,7 +2502,7 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
       </div>
       <div class="ps-stage"><canvas id="ps-canvas" tabindex="0" aria-label="المجسم ثلاثي الأبعاد"></canvas></div>
       <p id="ps-tip" class="tp-note">اسحب الإيد أو الرجل أو الراس تتحرك. اسحب الحوض ينزل ويقوم. واسحب الفاضي تلفّ الكاميرا.</p>
-      <div class="ps-bar ps-out"><select id="ps-size" class="els-in" aria-label="حجم الصورة"><option value="1200">صورة 1200 بكسل</option><option value="2400" selected>صورة 2400 بكسل</option><option value="4000">صورة 4000 بكسل</option></select><button id="ps-save" class="els-btn tp-main" type="button">نزّل PNG</button><button id="ps-clip" class="els-btn" type="button">انسخ الصورة</button></div>
+      <div class="ps-bar ps-out"><select id="ps-size" class="els-in" aria-label="حجم الصورة"><option value="1200">صورة 1200 بكسل</option><option value="2400" selected>صورة 2400 بكسل</option><option value="4000">صورة 4000 بكسل</option></select><button id="ps-save" class="els-btn tp-main" type="button">نزّل PNG</button><button id="ps-clip" class="els-btn" type="button">انسخ الصورة</button><button id="ps-prompt" class="els-btn" type="button">اعمل برومبت</button></div>
     </div>
     <div class="ps-side els-card">
       <div id="ps-tabs" class="tp-tabs" role="tablist" aria-label="التحكم"><button class="tp-tab" type="button" role="tab" aria-selected="true" data-p="ps-p1">وضعيات</button><button class="tp-tab" type="button" role="tab" aria-selected="false" data-p="ps-p2">الجسم</button><button class="tp-tab" type="button" role="tab" aria-selected="false" data-p="ps-p3">الزوايا</button><button class="tp-tab" type="button" role="tab" aria-selected="false" data-p="ps-p4">النور</button><button class="tp-tab" type="button" role="tab" aria-selected="false" data-p="ps-p5">المشهد</button></div>
@@ -3372,7 +3415,7 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
     'els-money':function(v){return rows(v,isJob)},'els-quote':isQuote,
     'els-lead':function(v){return LEADS.indexOf(v)>=0},
     /* No longer used, but older backup files still contain it */
-    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-tasbih':isObject
+    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-tasbih':isObject
   },PLAIN=['els-gov','elsayed-light-mode'];
   function valid(key,raw){if(!isText(raw))return false;if(PLAIN.indexOf(key)>=0)return raw.length<60;if(!CHECKS.hasOwnProperty(key))return false;try{return CHECKS[key](JSON.parse(raw))}catch(e){return false}}
   function drawBackup(){var t=load('els-backup-at',0),d=new Date(t);el('bk-msg').textContent=t?'آخر نسخة حفظتها: '+longDate(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())):'لسه ما حفظتش نسخة. لو بيانات المتصفح اتمسحت، شغلك هنا هيضيع.'}
@@ -3413,6 +3456,108 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
 })();
 </script>
 <script>
+/* Prompt builder: puts the choices together as text, nothing is sent anywhere */
+(function(){
+  var box=document.getElementById('tool-prompt');if(!box)return;
+  function el(id){return document.getElementById(id)}
+  function make(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
+  function say(x,undo){if(window.elsUndo)window.elsUndo(x,undo)}
+  /* name, English lead, Arabic lead, closing words, fields that make no sense for it */
+  var KINDS=[
+    ['صورة واقعية','Photorealistic photograph','صورة فوتوغرافية واقعية','Natural skin and material textures, true-to-life proportions, sharp focus on the subject.','خامات وبشرة طبيعية، ونسب حقيقية، والتركيز حاد على العنصر الأساسي.','move'],
+    ['إعلان منتج','Premium commercial product advertisement','إعلان تجاري احترافي لمنتج','The product is the clear hero, crisp label and edges, realistic reflections and contact shadow.','المنتج هو البطل، وحوافه والليبل واضحين، وانعكاسات وضل واقعيين.','move'],
+    ['بوست سوشيال','Professional social media post design','تصميم بوست سوشيال ميديا احترافي','Clear visual hierarchy, one focal point, balanced margins, readable on a phone screen.','ترتيب بصري واضح، ونقطة تركيز واحدة، وهوامش متوازنة، ومقروء على الموبايل.','move'],
+    ['شخصية 3D','Stylized 3D character render','شخصية 3D بأسلوب كرتوني','Smooth modeling, soft subsurface skin, detailed clothes, clean silhouette.','مجسم ناعم، وتفاصيل لبس واضحة، وشكل خارجي نضيف.','move'],
+    ['لوجو','Minimal vector logo design','تصميم لوجو فيكتور بسيط','Flat vector shapes, works in one colour and at small sizes, centred on a plain white background, no mockup.','أشكال فيكتور مسطحة، ينفع بلون واحد وبمقاس صغير، في النص على خلفية بيضا سادة، من غير موك أب.','shot angle light back move space'],
+    ['خلفية','Background artwork for a design','خلفية لتصميم','Low visual noise, no main subject in the centre, suitable for placing content on top.','هادية، ومن غير عنصر رئيسي في النص، وتستحمل يتحط عليها كلام.','shot move'],
+    ['تعديل صورة','Edit the attached image','عدّل الصورة المرفقة','Keep everything else in the image exactly the same: identity, face, pose, framing and proportions.','سيب كل حاجة تانية في الصورة زي ما هي: الملامح والوقفة والكادر والنسب.','shot angle move space'],
+    ['فيديو','Cinematic video shot','لقطة فيديو سينمائية','One continuous shot, smooth natural motion, consistent subject from start to end.','لقطة واحدة متصلة، وحركة طبيعية ناعمة، والعنصر ثابت الشكل من الأول للآخر.','space']
+  ];
+  var F={
+    style:['الأسلوب',[['مودرن بسيط','clean modern minimal'],['فخم','luxurious and elegant'],['سينمائي','cinematic'],['كرتون 3D','playful 3D cartoon'],['فلات','flat illustration'],['ألوان مية','watercolor painting'],['ريترو','retro vintage'],['نيون مستقبلي','futuristic neon'],['عربي تراثي','traditional Arabic heritage with geometric ornaments'],['إسلامي رمضاني','Islamic Ramadan style with lanterns and arabesque'],['مصري شعبي','Egyptian street pop art'],['ورق مقصوص','layered paper cut']]],
+    light:['الإضاءة',[['ستوديو ناعمة','soft studio lighting'],['شمس الغروب','warm golden hour sunlight'],['نهار طبيعي','natural daylight'],['درامية','dramatic low-key lighting'],['من ورا','strong rim light from behind'],['نيون','colourful neon lighting'],['شباك','soft window light from the side']]],
+    shot:['اللقطة',[['قريبة','close-up shot'],['نص جسم','medium shot from the waist up'],['الجسم كله','full body shot'],['واسعة','wide shot'],['ماكرو','macro detail shot']]],
+    angle:['الزاوية',[['مستوى العين','eye-level angle'],['3/4','three-quarter view'],['من تحت','low angle looking up'],['من فوق','high angle looking down'],['عين الطير','top-down flat lay view'],['من الجنب','side profile view'],['من ورا','view from behind']]],
+    back:['الخلفية',[['سادة','plain seamless background'],['تدريج لوني','smooth gradient background'],['بيضا','pure white background'],['ستوديو','studio set with a podium'],['شارع','blurred city street background'],['طبيعة','natural outdoor scenery'],['مكتب','modern office interior'],['شفافة','isolated on a transparent background']]],
+    mood:['الإحساس',[['مبهج','cheerful and energetic'],['هادي','calm and airy'],['قوي','bold and powerful'],['رومانسي','romantic and warm'],['غامض','mysterious'],['رسمي','professional and trustworthy']]],
+    move:['حركة الكاميرا',[['تقرّب بالراحة','slow push-in'],['تلفّ حواليه','smooth orbit around the subject'],['ثابتة','locked-off static camera'],['ماشية معاه','tracking shot following the subject'],['درون','aerial drone shot']]],
+    space:['مساحة للكلام',[['على اليمين','on the right side'],['على الشمال','on the left side'],['فوق','at the top'],['تحت','at the bottom']]],
+    ratio:['المقاس',[['مربع 1:1','1:1'],['بوست 4:5','4:5'],['ستوري 9:16','9:16'],['عرضي 16:9','16:9'],['بوستر 2:3','2:3'],['بانر 21:9','21:9']]]
+  },KEYS=Object.keys(F);
+  var S={k:0,lang:'en',idea:'',text:'',colors:'',f:{}},pose=null,edited=false;
+  try{var old=JSON.parse(localStorage.getItem('els-prompt'));if(old&&typeof old==='object'){
+    if(KINDS[old.k])S.k=old.k;if(old.lang==='ar')S.lang='ar';['idea','text','colors'].forEach(function(n){if(typeof old[n]==='string')S[n]=old[n].slice(0,1500)});
+    if(old.f&&typeof old.f==='object')KEYS.forEach(function(n){if(F[n][1][old.f[n]])S.f[n]=old.f[n]});
+  }}catch(e){}
+  function keep(){try{localStorage.setItem('els-prompt',JSON.stringify(S))}catch(e){}}
+  function off(n){return KINDS[S.k][5].split(' ').indexOf(n)>=0}
+  function val(n){if(off(n)||S.f[n]===undefined)return'';var o=F[n][1][S.f[n]];return S.lang==='ar'?o[0]:o[1]}
+  function dot(t){t=t.trim();return/[.!?؟]$/.test(t)?t:t+'.'}
+  function build(){
+    var k=KINDS[S.k],ar=S.lang==='ar',L=[],idea=S.idea.trim(),v;
+    function line(en,a){L.push(ar?a:en)}
+    line(k[1]+(idea?': '+dot(idea):'.'),k[2]+(idea?': '+dot(idea):'.'));
+    if(pose){line(pose.en,pose.ar);line('Use the attached mannequin image only as the reference for the exact pose, body angle and camera view. Replace the mannequin with the described subject, fully dressed, in the style described here.','استخدم صورة المانيكان المرفقة كمرجع للوقفة وزاوية الجسم والكاميرا بس. وبدّل المانيكان بالشخصية المطلوبة بلبسها الكامل وبالأسلوب المكتوب هنا.')}
+    if(v=val('style'))line('Style: '+v+'.','الأسلوب: '+v+'.');
+    var cam=[pose?'':val('shot'),pose?'':val('angle')].filter(Boolean).join(ar?'، ':', ');if(cam)line('Framing: '+cam+'.','الكادر: '+cam+'.');
+    if(v=val('move'))line('Camera movement: '+v+'.','حركة الكاميرا: '+v+'.');
+    if(v=val('light'))line('Lighting: '+v+'.','الإضاءة: '+v+'.');
+    if(v=val('back'))line('Background: '+v+'.','الخلفية: '+v+'.');
+    if(v=val('mood'))line('Mood: '+v+'.','الإحساس: '+v+'.');
+    if(S.colors.trim())line('Colour palette: '+dot(S.colors),'الألوان: '+dot(S.colors));
+    if(v=val('space'))line('Composition: leave clean empty space '+v+' for text to be added later.','التكوين: سيب مساحة فاضية نضيفة '+v+' عشان يتحط فيها كلام بعدين.');
+    var t=S.text.trim();
+    if(t){var arabic=/[\u0600-\u06FF]/.test(t);line('Write this text in the image exactly as it is, letter by letter: "'+t+'".'+(arabic?' The text is Arabic: right to left, connected letters, correct spelling.':'')+' No other text.','اكتب الكلام ده في الصورة زي ما هو بالحرف: "'+t+'".'+(arabic?' الحروف متصلة ومن اليمين للشمال ومن غير أي غلطة إملائية.':'')+' ومن غير أي كلام تاني.')}
+    else if(S.k!==6)line('No text, no letters, no watermark.','من غير أي كلام أو حروف أو علامة مائية.');
+    line(k[3],k[4]);if(v=val('ratio'))line('Aspect ratio: '+(F.ratio[1][S.f.ratio][1])+'.','المقاس: '+F.ratio[1][S.f.ratio][1]+'.');
+    return L.join('\n');
+  }
+  function show(){
+    [].forEach.call(el('pr-kinds').children,function(b,i){b.setAttribute('aria-pressed',i===S.k)});
+    [].forEach.call(el('pr-lang').children,function(b){b.setAttribute('aria-selected',b.getAttribute('data-l')===S.lang)});
+    KEYS.forEach(function(n){el('pr-'+n).value=S.f[n]===undefined?'':S.f[n];el('pr-'+n).parentNode.hidden=off(n)||(!!pose&&(n==='shot'||n==='angle'))});
+    el('pr-pose').hidden=!pose;if(pose)el('pr-pose-name').textContent='وضعية من المجسمات: '+pose.name;
+    var o=el('pr-out');if(!edited){o.value=build();o.dir=S.lang==='ar'?'rtl':'ltr'}
+    el('pr-again').hidden=!edited;o.style.height='auto';o.style.height=Math.max(150,o.scrollHeight+4)+'px';
+  }
+  function change(){edited=false;keep();show()}
+  KINDS.forEach(function(k,i){var b=make('button','els-btn',k[0]);b.type='button';b.onclick=function(){S.k=i;change()};el('pr-kinds').appendChild(b)});
+  KEYS.forEach(function(n){
+    var l=make('label','pr-f'),s=make('select','els-in');s.id='pr-'+n;l.appendChild(make('span','',F[n][0]));s.appendChild(new Option('سيبها للذكاء الاصطناعي',''));if(n==='space')s.options[0].text='من غير';
+    F[n][1].forEach(function(o,i){s.appendChild(new Option(o[0],i))});s.onchange=function(){if(s.value==='')delete S.f[n];else S.f[n]=+s.value;change()};l.appendChild(s);el('pr-fields').appendChild(l);
+  });
+  ['idea','text','colors'].forEach(function(n){el('pr-'+n).value=S[n];el('pr-'+n).addEventListener('input',function(){S[n]=this.value;change()})});
+  [].forEach.call(el('pr-lang').children,function(b){b.onclick=function(){S.lang=b.getAttribute('data-l');change()}});
+  el('pr-out').addEventListener('input',function(){edited=true;el('pr-again').hidden=false});
+  el('pr-again').onclick=function(){change()};
+  el('pr-pose-x').onclick=function(){pose=null;change()};
+  el('pr-luck').onclick=function(){var was=JSON.stringify(S.f);['style','light','shot','angle','back','mood','move'].forEach(function(n){S.f[n]=Math.floor(Math.random()*F[n][1].length)});change();say('اختارنالك شكل جديد.',function(){S.f=JSON.parse(was);change()})};
+  el('pr-clear').onclick=function(){var was=JSON.stringify(S),p=pose;S.idea=S.text=S.colors='';S.f={};pose=null;fill();change();say('اتمسح.',function(){S=JSON.parse(was);pose=p;fill();change()})};
+  function fill(){['idea','text','colors'].forEach(function(n){el('pr-'+n).value=S[n]})}
+  function copy(done){
+    var o=el('pr-out'),t=o.value;function old(){o.focus();o.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?done:'النسخ مش متاح في المتصفح ده. حدّد الكلام وانسخه.')}
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){say(done)},old);else old();
+  }
+  el('pr-copy').onclick=function(){copy('البرومبت اتنسخ.')};
+  /* The text is only copied: it never travels inside the address */
+  [].forEach.call(el('pr-go').querySelectorAll('a'),function(a){a.addEventListener('click',function(){copy('اتنسخ. الصقه هناك بـ Ctrl+V.')})});
+  function list(){var v=[];try{v=JSON.parse(localStorage.getItem('els-prompts'))}catch(e){}return Array.isArray(v)?v.filter(function(x){return x&&typeof x.t==='string'}):[]}
+  function store(l){try{localStorage.setItem('els-prompts',JSON.stringify(l))}catch(e){say('المتصفح مانع الحفظ.')}saved()}
+  function saved(){
+    var b=el('pr-list'),l=list();b.textContent='';el('pr-saved').hidden=!l.length;
+    l.forEach(function(x,i){
+      var r=make('div','pr-row'),t=make('button','pr-text',x.t),d=make('button','ps-x','×');t.type=d.type='button';t.dir='auto';t.title='رجّعه في الخانة';
+      t.onclick=function(){el('pr-out').value=x.t;el('pr-out').dir=/^[^A-Za-z]*[\u0600-\u06FF]/.test(x.t)?'rtl':'ltr';edited=true;show();el('pr-out').scrollIntoView({block:'center'})};
+      d.setAttribute('aria-label','مسح');d.title='مسح';d.onclick=function(){var n=list(),gone=n.splice(i,1)[0];store(n);say('اتمسح.',function(){var a=list();a.splice(i,0,gone);store(a)})};r.appendChild(t);r.appendChild(d);b.appendChild(r);
+    });
+  }
+  el('pr-save').onclick=function(){var t=el('pr-out').value.trim(),l=list();if(!t)return;if(l.some(function(x){return x.t===t})){say('محفوظ عندك قبل كده.');return}if(l.length>=60){say('وصلت لـ60 برومبت. امسح واحد الأول.');return}l.unshift({t:t.slice(0,4000)});store(l);say('اتحفظ تحت في "برومبتاتي".')};
+  /* Called by the 3D tool */
+  window.elsPrompt=function(p){pose=p;if([0,1,2,3,7].indexOf(S.k)<0)S.k=0;change();location.hash='#tools-prompt'};
+  window.addEventListener('hashchange',function(){if(location.hash==='#tools-prompt')show()});
+  saved();show();
+})();
+
 /* 3D figures: own small WebGL engine, no libraries */
 (function(){
   var root=document.getElementById('tool-poses'),cv=document.getElementById('ps-canvas');if(!root||!cv)return;
@@ -3889,6 +4034,20 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
   el('ps-save').onclick=function(){picture(function(b){if(!b){say('الصورة ما اتعملتش. جرّب حجم أصغر.');return}var a=make('a'),d=new Date();a.href=URL.createObjectURL(b);a.download='pose-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'-'+d.getHours()+d.getMinutes()+d.getSeconds()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},8000);say('الصورة بتنزل في فولدر التنزيلات.')})};
   el('ps-clip').hidden=!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
   el('ps-clip').onclick=function(){try{navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(function(ok,no){picture(function(b){b?ok(b):no()})})})]).then(function(){say('اتنسخت. الصقها في الفوتوشوب بـ Ctrl+V.')},function(){say('المتصفح ما سمحش بالنسخ. نزّلها بدل كده.')})}catch(e){say('النسخ مش متاح هنا. نزّلها بدل كده.')}};
+  /* Describes the scene in words for the prompt tool */
+  var WORDS=['standing relaxed','standing confidently with one hand on the hip','standing in a heroic stance, hands on hips, legs apart','standing with arms crossed','standing with arms stretched out to the sides','waving hello with one raised hand','pointing forward with one finger','presenting something beside them with an open hand','thinking with a hand near the chin','looking down at a phone in one hand','walking forward','running fast','jumping with both arms up','cheering with both fists raised','kicking a football','in a boxing guard stance','sitting on a seat with hands on the knees','kneeling on one knee','sitting cross-legged on the floor','holding something in front with both hands','raising open palms in prayer (dua)','in a ballet pose on one leg'];
+  function poseOf(o){var m=JSON.stringify;for(var i=0;i<POSES.length;i++){var q=cleanPose(ready(i));if(MAIN.every(function(n){return m(o.e[n]||[0,0,0])===m(q.e[n]||[0,0,0])}))return i}return-1}
+  el('ps-prompt').onclick=function(){
+    var f=S.o.filter(function(o){return TYPES[o.t]});if(!f.length){need();return}
+    var EN={man:'a man',woman:'a woman',child:'a child'},c=S.cam,v=wrap((((c.y-f[0].r)%360)+360)%360),a=Math.abs(v),l=wrap((((S.l.a-c.y)%360)+360)%360),b=Math.abs(l);
+    var ids=f.map(poseOf),who=f.map(function(o,i){return EN[o.t]+' '+(ids[i]<0?'in the custom pose shown in the reference':WORDS[ids[i]])}),whoAr=f.map(function(o,i){return TYPES[o.t].n+' '+(ids[i]<0?'بالوقفة اللي في الصورة المرفقة':'(وضعية "'+POSES[ids[i]][0]+'")')});
+    var face=a<20?0:a<65?1:a<115?2:a<160?3:4,high=c.p>70?0:c.p>22?1:c.p<-12?2:3,sun=S.l.e>70?0:b<30?1:b>140?2:l>0?3:4;
+    var FE=['front view','three-quarter front view','side view','three-quarter back view','back view'],FA=['من قدام','3/4 من قدام','من الجنب','3/4 من ورا','من ورا'],HE=['straight top-down','high angle looking down','low angle looking up','eye level'],HA=['من فوق خالص','من فوق','من تحت','مستوى العين'],SE=['from above','from the front','from behind as a rim light','from the right side','from the left side'],SA=['من فوق','من قدام','من ورا','من اليمين','من الشمال'],mm=Math.round(c.m);
+    if(root.classList.contains('ps-full'))full(false);
+    window.elsPrompt({name:f.length>1?f.length+' شخصيات':ids[0]<0?'وضعية خاصة':POSES[ids[0]][0],
+      en:'Pose: '+who.join('; ')+'. Camera: '+FE[face]+', '+HE[high]+', '+mm+'mm lens. Main light comes '+SE[sun]+'.',
+      ar:'الوقفة: '+whoAr.join('، ')+'. الكاميرا: '+FA[face]+'، '+HA[high]+'، عدسة '+mm+' مم. النور الأساسي جاي '+SA[sun]+'.'});
+  };
   var tabs=[].slice.call(el('ps-tabs').children);
   tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);el(x.getAttribute('data-p')).hidden=!on})}});
 
