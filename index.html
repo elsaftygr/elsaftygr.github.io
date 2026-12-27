@@ -2034,6 +2034,7 @@ body.light-mode #content #tool-poses.ps-full{background:#f4f4f4}
 #content .pr-f>span{display:block;text-align:right!important;margin:0 0 5px;opacity:.85}
 #content .pr-f>.els-in{display:block;width:100%;box-sizing:border-box;margin:0}
 #content #pr-idea{height:84px;min-height:60px;resize:vertical}
+#content .pr-f>select,#content .pr-kinds .els-btn{font-family:Tahoma,"Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif}
 #content .pr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 #content .pr-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
 #content .pr-small{margin-top:12px}
@@ -3484,6 +3485,20 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
     space:['مساحة للكلام',[['على اليمين','on the right side'],['على الشمال','on the left side'],['فوق','at the top'],['تحت','at the bottom']]],
     ratio:['المقاس',[['مربع 1:1','1:1'],['بوست 4:5','4:5'],['ستوري 9:16','9:16'],['عرضي 16:9','16:9'],['بوستر 2:3','2:3'],['بانر 21:9','21:9']]]
   },KEYS=Object.keys(F);
+  /* One picture per choice; the first one of each list stands for "leave it to the AI" */
+  var ICONS={
+    kinds:'📷 🛍️ 📱 🧸 🔷 🖼️ ✂️ 🎬',
+    style:'🎨 ◻️ 👑 🎬 🧸 🟦 🖌️ 📻 🌃 🏺 🏮 🛺 📄',
+    light:'💡 ☁️ 🌇 ☀️ 🎭 🔦 🌈 🪟',
+    shot:'🎞️ 🙂 👕 🧍 🏞️ 🔍',
+    angle:'📐 👁️ ↗️ ⬆️ ⬇️ 🦅 ➡️ 🔙',
+    back:'🖼️ ⬛ 🌈 ⬜ 📸 🏙️ 🌳 🏢 🏁',
+    mood:'🎭 😄 😌 💪 ❤️ 🌫️ 💼',
+    move:'🎥 🔎 🔄 📌 🏃 🚁',
+    space:'🔤 👉 👈 👆 👇',
+    ratio:'📏 🟧 📱 📲 💻 📰 🎫'
+  };
+  Object.keys(ICONS).forEach(function(n){ICONS[n]=ICONS[n].split(' ')});
   var S={k:0,lang:'en',idea:'',text:'',colors:'',f:{}},pose=null,edited=false;
   try{var old=JSON.parse(localStorage.getItem('els-prompt'));if(old&&typeof old==='object'){
     if(KINDS[old.k])S.k=old.k;if(old.lang==='ar')S.lang='ar';['idea','text','colors'].forEach(function(n){if(typeof old[n]==='string')S[n]=old[n].slice(0,1500)});
@@ -3521,10 +3536,10 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
     el('pr-again').hidden=!edited;o.style.height='auto';o.style.height=Math.max(150,o.scrollHeight+4)+'px';
   }
   function change(){edited=false;keep();show()}
-  KINDS.forEach(function(k,i){var b=make('button','els-btn',k[0]);b.type='button';b.onclick=function(){S.k=i;change()};el('pr-kinds').appendChild(b)});
+  KINDS.forEach(function(k,i){var b=make('button','els-btn',ICONS.kinds[i]+' '+k[0]);b.type='button';b.onclick=function(){S.k=i;change()};el('pr-kinds').appendChild(b)});
   KEYS.forEach(function(n){
-    var l=make('label','pr-f'),s=make('select','els-in');s.id='pr-'+n;l.appendChild(make('span','',F[n][0]));s.appendChild(new Option('سيبها للذكاء الاصطناعي',''));if(n==='space')s.options[0].text='من غير';
-    F[n][1].forEach(function(o,i){s.appendChild(new Option(o[0],i))});s.onchange=function(){if(s.value==='')delete S.f[n];else S.f[n]=+s.value;change()};l.appendChild(s);el('pr-fields').appendChild(l);
+    var l=make('label','pr-f'),s=make('select','els-in');s.id='pr-'+n;l.appendChild(make('span','',F[n][0]));s.appendChild(new Option('سيبها للذكاء الاصطناعي',''));s.options[0].text=ICONS[n][0]+' '+(n==='space'?'من غير':s.options[0].text);
+    F[n][1].forEach(function(o,i){s.appendChild(new Option(ICONS[n][i+1]+' '+o[0],i))});s.onchange=function(){if(s.value==='')delete S.f[n];else S.f[n]=+s.value;change()};l.appendChild(s);el('pr-fields').appendChild(l);
   });
   ['idea','text','colors'].forEach(function(n){el('pr-'+n).value=S[n];el('pr-'+n).addEventListener('input',function(){S[n]=this.value;change()})});
   [].forEach.call(el('pr-lang').children,function(b){b.onclick=function(){S.lang=b.getAttribute('data-l');change()}});
