@@ -3597,7 +3597,7 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
   var openField='angle';
   function hiddenField(n){return off(n)||(!!pose&&(n==='shot'||n==='angle'))}
   function cards(){
-    if(!document.body.classList.contains('tools-view')||!box.classList.contains('on'))return;
+    if(!window.elsThumb||!document.body.classList.contains('tools-view')||!box.classList.contains('on'))return;
     var seen=KEYS.filter(function(n){return!hiddenField(n)});if(seen.indexOf(openField)<0)openField=seen[0];
     KEYS.forEach(function(n){var b=el('prc-'+n);b.hidden=hiddenField(n);b.setAttribute('aria-expanded',n===openField);b.lastChild.textContent=S.f[n]===undefined?(n==='space'?'من غير':'تلقائي'):F[n][1][S.f[n]][0];put(b.children[1],picOf(n),n==='space'?'–':'✨')});
     var t=el('pr-tiles');
@@ -3674,7 +3674,7 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
   el('pr-save').onclick=function(){var t=el('pr-out').value.trim(),l=list();if(!t)return;if(l.some(function(x){return x.t===t})){say('محفوظ عندك قبل كده.');return}if(l.length>=60){say('وصلت لـ60 برومبت. امسح واحد الأول.');return}l.unshift({t:t.slice(0,4000)});store(l);say('اتحفظ تحت في "برومبتاتي".')};
   /* Called by the 3D tool */
   window.elsPrompt=function(p){pose=p;if([0,1,2,3,7].indexOf(S.k)<0)S.k=0;change();location.hash='#tools-prompt'};
-  window.addEventListener('hashchange',function(){if(location.hash==='#tools-prompt')show()});
+  window.addEventListener('hashchange',show);window.elsCards=cards;
   saved();show();
 })();
 
@@ -4194,7 +4194,7 @@ body.has-bg:not(.light-mode) #content .all-shortcuts-box a{text-shadow:0 1px 4px
     }
     if(gl)show();
   }
-  window.addEventListener('hashchange',open);open();
+  window.addEventListener('hashchange',open);open();if(window.elsCards)window.elsCards();
 })();
 </script>
 
