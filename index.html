@@ -2542,6 +2542,11 @@ body.light-mode #content#content .sg-box ::placeholder{color:#6f6661}
 body.light-mode #content#content .sg-box p.sg-say.good{color:#146c37!important}
 body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
 @media(max-width:560px){#content#content .sg-box{padding:18px 16px}#content#content .sg-row{flex-direction:column}#content#content .sg-row :is(input,button){flex:none;width:100%}}
+/* Axis ball of the 3D tool */
+#content #ps-axes{position:absolute;top:10px;right:10px;left:auto;z-index:2;display:block;width:104px;height:104px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;direction:ltr}
+#content #ps-axes .ax-bg{fill:#fff;fill-opacity:0;transition:fill-opacity .18s}
+#content #ps-axes text{font:700 13px/1 Arial,sans-serif;fill:#120c0c;pointer-events:none}
+@media(hover:hover){#content #ps-axes:hover .ax-bg{fill-opacity:.13}body.light-mode #content #ps-axes:hover .ax-bg{fill:#000;fill-opacity:.1}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -4687,6 +4692,48 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
   btn(el('ps-cam-go'),'وسّط الشخصية',function(){var o=current();if(o){frame(S.cam,[o],cv.clientWidth/cv.clientHeight);commit()}});
   btn(el('ps-cam-go'),'المشهد كله',function(){if(S.o.length){frame(S.cam,S.o,cv.clientWidth/cv.clientHeight);commit()}});
   btn(el('ps-cam-go'),'قرّب على الوش',function(){var o=need();if(!o)return;S.cam.t=add(pos(place(o).head),[0,.09*o.s,0]).map(round);S.cam.d=1.1*o.s;commit()});
+  /* Axis ball in the corner, named as in Blender (Z is up, -Y is the front): press an end to look from it, drag to turn */
+  (function(){
+    var NS='http://www.w3.org/2000/svg',R=36,C=52,g=document.createElementNS(NS,'svg'),run=0,grip=null;
+    var A=[['X',[1,0,0],'#ff4b63',90,0,'من شمال الشخصية'],['Y',[0,0,-1],'#8cc42a',180,0,'من ورا'],['Z',[0,1,0],'#3f97ff',0,89,'من فوق'],['',[-1,0,0],'#ff4b63',-90,0,'من يمين الشخصية'],['',[0,0,1],'#8cc42a',0,0,'من قدام'],['',[0,-1,0],'#3f97ff',0,-89,'من تحت']];
+    function put(p,t,o){var n=document.createElementNS(NS,t);Object.keys(o).forEach(function(k){n.setAttribute(k,o[k])});p.appendChild(n);return n}
+    g.id='ps-axes';g.setAttribute('viewBox','0 0 104 104');g.setAttribute('aria-hidden','true');put(g,'circle',{cx:C,cy:C,r:50,'class':'ax-bg'});
+    var ends=A.map(function(a){
+      var e={a:a,n:put(g,'g',{})};put(e.n,'title',{}).textContent=a[5];if(a[0])e.l=put(e.n,'line',{x1:C,y1:C,stroke:a[2],'stroke-width':3,'stroke-linecap':'round'});
+      e.c=put(e.n,'circle',{r:a[0]?10.5:8.5,fill:a[0]?a[2]:'#14100f',stroke:a[2],'stroke-width':a[0]?0:2});if(!a[0])e.c.setAttribute('fill-opacity','.55');
+      if(a[0]){e.t=put(e.n,'text',{'text-anchor':'middle'});e.t.textContent=a[0]}return e});
+    cv.parentNode.appendChild(g);
+    function turnTo(){
+      var c=camera(S.cam,1);
+      ends.forEach(function(e){var v=e.a[1];e.x=C+dot(v,c.right)*R;e.y=C-dot(v,c.up)*R;e.z=-dot(v,c.fwd);
+        e.c.setAttribute('cx',e.x);e.c.setAttribute('cy',e.y);if(e.l){e.l.setAttribute('x2',e.x);e.l.setAttribute('y2',e.y)}if(e.t){e.t.setAttribute('x',e.x);e.t.setAttribute('y',e.y+4.6)}});
+      ends.slice().sort(function(a,b){return a.z-b.z}).forEach(function(e,i){if(g.children[i+1]!==e.n)g.insertBefore(e.n,g.children[i+1]||null)});
+    }
+    views.push(turnTo);
+    function near(e){var r=g.getBoundingClientRect(),k=104/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,reach=e.pointerType==='touch'?17:13,best=null;ends.forEach(function(n){if(Math.hypot(n.x-x,n.y-y)<=reach&&(!best||n.z>best.z))best=n});return best}
+    function go(y,p){
+      var cam=S.cam,y0=cam.y,p0=cam.p,r0=cam.r,dy=wrap((((y-y0)%360)+360)%360),t0=0,id=++run;
+      function step(k){cam.y=y0+dy*k;cam.p=p0+(p-p0)*k;cam.r=r0*(1-k)}
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){step(1);commit();return}
+      function end(){if(id!==run||S.cam!==cam)return;run++;step(1);commit()}
+      /* The timer lands it on the exact angle even where frames are slow or paused */
+      setTimeout(end,420);requestAnimationFrame(function f(t){if(id!==run||S.cam!==cam)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/280);if(k<1){step(1-Math.pow(1-k,3));show();requestAnimationFrame(f)}else end()});
+    }
+    cv.addEventListener('pointerdown',function(){run++},true);
+    g.addEventListener('contextmenu',function(e){e.preventDefault()});
+    g.addEventListener('pointerdown',function(e){if(!gl||grip||e.button)return;e.preventDefault();run++;try{g.setPointerCapture(e.pointerId)}catch(x){}grip={i:e.pointerId,p:[e.clientX,e.clientY],s:[e.clientX,e.clientY],n:near(e),m:false}});
+    g.addEventListener('pointermove',function(e){
+      if(!grip){g.style.cursor=near(e)?'pointer':'grab';return}if(grip.i!==e.pointerId)return;
+      if(!grip.m&&Math.hypot(e.clientX-grip.s[0],e.clientY-grip.s[1])<4)return;grip.m=true;g.style.cursor='grabbing';
+      S.cam.y-=(e.clientX-grip.p[0])*.9;S.cam.p=clamp(S.cam.p+(e.clientY-grip.p[1])*.8,-89,89);grip.p=[e.clientX,e.clientY];show()});
+    function leave(e){
+      if(!grip||grip.i!==e.pointerId)return;var h=grip;grip=null;if(h.m||e.type==='pointercancel'){commit();return}if(!h.n)return;
+      var a=h.n.a,y=a[3],p=a[4];
+      /* Pressing the end already in front looks from the other side */
+      if(Math.abs(S.cam.p-p)<.5&&(p||Math.abs(wrap((((S.cam.y-y)%360)+360)%360))<.5)){if(p)p=-p;else y+=180}
+      go(y,p)}
+    g.addEventListener('pointerup',leave);g.addEventListener('pointercancel',leave);
+  })();
   /* light tab */
   slider(el('ps-light'),'اتجاه النور',-180,180,1,function(){return S.l.a},function(v){S.l.a=v},'°');
   slider(el('ps-light'),'ارتفاع النور',5,88,1,function(){return S.l.e},function(v){S.l.e=v},'°');
