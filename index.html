@@ -2648,6 +2648,8 @@ body.light-mode #content .sz-box i:is(.paper,.cut>i){background:linear-gradient(
 /* Prompt: compact picture choices */
 #content#content .pr-card{max-width:none}#content .pr-tiles{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px;padding:9px}#content .pr-tiles[hidden]{display:none}#content .pr-tile{padding:5px 4px 7px}
 @media(max-width:860px){#content .pr-tiles{grid-template-columns:repeat(4,1fr)}#content .pr-tile>span:last-child{font-size:11px}}
+/* Colours: the 60-30-10 rule */
+#content .rl-bar{display:grid;grid-template-columns:60fr 30fr 10fr;height:92px;margin:4px 0 12px;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px #ffffff2b}#content .rl-bar button{display:grid;place-content:center;min-width:0;padding:0;border:0;border-radius:0;font:600 12px/1.5 var(--ui);cursor:pointer}#content#content .rl-bar button :is(b,span){color:inherit!important;text-align:center}#content .rl-bar b{font-size:20px}#content .rl-bar span{direction:ltr;opacity:.85}#content #rl-10 b{font-size:15px}#content .rl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}#content#content .rl-list li{display:block;margin:0;padding:10px 14px;border:0;border-radius:12px;background:#ffffff0d;font-size:14px;text-align:right!important}body.light-mode #content#content .rl-list li{background:#0000000a}body.light-mode #content .rl-bar{box-shadow:0 0 0 1px #0003}#content .rl-list b{margin-inline-end:4px;font-size:16px}@media(max-width:760px){#content .rl-list{grid-template-columns:1fr}#content .rl-bar{height:76px}#content #rl-10 b{font-size:12px}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -3047,6 +3049,11 @@ body.light-mode #content .sz-box i:is(.paper,.cut>i){background:linear-gradient(
 </section>
 
 <section id="tool-colors" class="tp-tool"><h2>الألوان</h2><p class="tp-hint">طلّع ألوان أي صورة، أو اختار لون وانسخ الكود بضغطة، أو اتأكد إن الكلام مقروء على الخلفية.</p>
+  <div id="cl-rule" class="els-card"><h3>خليك في قاعدة <bdi dir="ltr">60-30-10</bdi></h3>
+    <div class="rl-bar"><button id="rl-60" type="button"><b>60%</b><span></span></button><button id="rl-30" type="button"><b>30%</b><span></span></button><button id="rl-10" type="button"><b>10%</b></button></div>
+    <ul class="rl-list"><li><b>60%</b> لون أساسي يريح العين</li><li><b>30%</b> لون مساعد يكمل الشغل</li><li><b>10%</b> بس لمسة صغيرة تلفت العين</li></ul>
+    <p class="tp-note">الشريط مثال من اللون اللي تختاره تحت. دوس على أي جزء تنسخ لونه.</p>
+  </div>
   <div id="im-card" class="els-card"><h3>ألوان من صورة</h3>
     <div class="im-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l4.500-5 4 4 2.500-2.500L20 17M15.500 9.500h.010"/></svg><button id="im-pick" class="els-btn tp-main" type="button">اختار صورة</button><p>أو اسحبها هنا، أو الصقها بـ Ctrl+V. الصورة بتفضل على جهازك.</p><input id="im-file" type="file" accept="image/*" aria-label="ملف الصورة" hidden></div>
     <div class="tp-image"><canvas id="im-view" hidden></canvas><canvas id="im-show"></canvas><div><div id="im-list"></div><button id="im-all" class="els-btn" type="button" hidden>نسخ كل الألوان</button></div></div>
@@ -6203,7 +6210,7 @@ if(drag&&drag.k==='pinch'&&Object.keys(ptr).length){drag={k:'none'};return}drag=
     copyRow(colorList,'HEX','#'+h.toUpperCase());
     copyRow(colorList,'RGB',r+', '+g+', '+b);
     copyRow(colorList,'CMYK',ink(r)+', '+ink(g)+', '+ink(b)+', '+Math.round(k*100));
-    var big=el('color-big'),dark=(r*299+g*587+b*114)/1000>150,code='#'+h.toUpperCase();big.style.background=code;big.style.setProperty('color',dark?'#111':'#fff','important');el('color-name').textContent=code;
+    var big=el('color-big'),dark=(r*299+g*587+b*114)/1000>150,code='#'+h.toUpperCase();big.style.background=code;big.style.setProperty('color',dark?'#111':'#fff','important');el('color-name').textContent=code;[['60',.9],['30',-.55],['10',0]].forEach(function(p){var c='#'+[r,g,b].map(function(v){v=Math.round(p[1]>0?v+(255-v)*p[1]:v*(1+p[1]));return('0'+v.toString(16)).slice(-2)}).join('').toUpperCase(),n=parseInt(c.slice(1),16),q=el('rl-'+p[0]),s=q.querySelector('span');q.style.background=c;q.style.setProperty('color',((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>150?'#111':'#fff','important');q.title='نسخ '+c;q.setAttribute('aria-label',p[0]+'%، نسخ '+c);if(s)s.textContent=c;q.onclick=function(){copy(c)}});
     var bar=el('color-shades');bar.textContent='';[.8,.6,.4,.2,0,-.2,-.4,-.6,-.8].forEach(function(t){
       var c='#'+[r,g,b].map(function(v){v=Math.round(t>0?v+(255-v)*t:v*(1+t));return('0'+v.toString(16)).slice(-2)}).join('').toUpperCase(),x=make('button',t?'':'me');x.type='button';x.style.background=c;x.title=c;x.setAttribute('aria-label','نسخ '+c);x.onclick=function(){copy(c)};bar.appendChild(x);
     });
