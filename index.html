@@ -2506,6 +2506,15 @@ body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound
 @media(hover:hover){#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound-test:hover{background:#d3142a4d}body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound-test:hover{background:#f6d0d4}}
 body:not(.light-mode) #prayer-radio-panel#prayer-radio-panel .prayer-radio-details{border-color:var(--line);background:#1a1413f7}
 body:not(.light-mode) #prayer-radio-panel#prayer-radio-panel .gov-row select{border-color:#ede6df30;background:#352f2b}
+/* Countdown boxes light up under the pointer */
+#content .ramadan-countdown .ramadan-unit{transition:background-color .25s,border-color .25s,box-shadow .25s,transform .25s}
+#content .ramadan-countdown .ramadan-unit :is(.ramadan-value,.ramadan-label){transition:color .25s,text-shadow .25s}
+@media(hover:hover){
+#content#content .ramadan-countdown.ramadan-countdown .ramadan-unit.ramadan-unit:hover,body.light-mode #content#content .ramadan-countdown.ramadan-countdown .ramadan-unit.ramadan-unit:hover{border-color:#ffd36b;background:radial-gradient(circle at 50% 40%,#ffc86159,#8a0010b3 75%) #4a0a10;box-shadow:0 0 22px #ffc26180,0 0 6px #ffd98a99,inset 0 0 16px #ffd98a40}
+#content#content .ramadan-countdown .ramadan-unit:hover .ramadan-value{color:#fff6dc!important;text-shadow:0 0 14px #ffcf6e}
+#content#content .ramadan-countdown .ramadan-unit:hover .ramadan-label{color:#ffe09a!important;text-shadow:0 0 10px #ffcf6e99}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#content .ramadan-countdown .ramadan-unit:hover{transform:translateY(-3px)}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
