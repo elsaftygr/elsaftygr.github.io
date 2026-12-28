@@ -2458,24 +2458,7 @@ body #content#content .sort-col dl.sortsite.sec{border-radius:var(--rad)}
 #content#content .page-foot{margin:0 0 16px;min-height:44px;border-radius:var(--rad)}
 #content#content .page-foot p{font-size:var(--t)}
 @media(max-width:860px){:root{--gap:16px;--rad:20px;--h:16px;--t:12px}#content#content .all-shortcuts-box{padding:16px 6px 18px}#content#content .ramadan-countdown h2{font-size:18px}#content#content .box-sort{gap:0 8px}#content#content .sort-col dl.sortsite{margin-bottom:8px!important}#content#content .sort-col dl.sortsite dt a{font-size:13px!important}#content .ramadan-countdown.ramadan-countdown.ramadan-countdown{padding-top:46px}}
-/* Quick search and calm lists */
-#content .qs{position:relative;z-index:30;box-sizing:border-box;width:min(560px,100%);margin:0 auto var(--gap);direction:rtl;text-align:right;font-family:var(--ui)}
-#content .qs-box{display:flex;align-items:center;gap:10px;box-sizing:border-box;height:48px;padding:0 18px;border:1px solid #ffffff2e;border-radius:24px;background:#1d1d1f}
-#content .qs-box:focus-within{border-color:#6cb0ff;box-shadow:0 0 0 3px #6cb0ff33}
-#content .qs-box svg{flex:none;width:20px;height:20px;opacity:.6}
-#content .qs-in{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:transparent;color:#fff;font:400 16px/1.4 var(--ui)}
-#content .qs-in::placeholder{color:#fff;opacity:.55}
-#content .qs-in::-webkit-search-cancel-button{display:none}
-#content .qs-list{position:absolute;top:54px;right:0;left:0;margin:0;padding:6px;border:1px solid #ffffff2e;border-radius:20px;background:#1d1d1f;box-shadow:0 18px 44px #000a}
-#content .qs-list[hidden]{display:none}
-#content .qs-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:6px 14px;border-radius:14px;color:#fff;font:400 15px/1.5 var(--ui);text-decoration:none}
-#content .qs-list a b{min-width:0;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-#content .qs-list a small{flex:none;font-size:12px;opacity:.6}
-#content .qs-list a.on{background:#ffffff1c}
-body.light-mode #content .qs-box,body.light-mode #content .qs-list{border-color:#0000002e;background:#fff}
-body.light-mode #content .qs-in,body.light-mode #content .qs-in::placeholder,body.light-mode #content .qs-list a,body.light-mode #content .qs-list a *{color:#171717!important}
-body.light-mode #content .qs-list a.on{background:#0000000f}
-body.tools-view #content .qs{display:none}
+/* Calm lists */
 body #content#content .sort-col dl.sortsite.sec{border-color:#ffffff1f!important;background:#1a1a1b!important;box-shadow:none!important}
 body #content#content .sort-col dl.sortsite.sec dt{border-bottom:1px solid #ffffff14!important;background:transparent!important;background-image:none!important;box-shadow:none!important}
 body #content#content .sort-col dl.sortsite.sec dt::before,body #content#content .sort-col dl.sortsite.sec dt::after{display:none!important}
@@ -2484,8 +2467,8 @@ body.light-mode #content#content .sort-col dl.sortsite.sec{border-color:#0000001
 body.light-mode #content#content .sort-col dl.sortsite.sec dt{border-bottom-color:#00000014!important}
 body.light-mode #content#content .sort-col dl.sortsite.sec dt a,body.light-mode #content#content .sort-col dl.sortsite.sec dt a *,body.light-mode #content#content .sort-col dl.sortsite.sec dd a:is(:hover,:focus-visible){color:#171717!important}
 body.light-mode #content#content .sort-col dl.sortsite.sec dd a:is(:hover,:focus-visible){background:#0000000f!important}
-body.has-bg #content#content .sort-col dl.sortsite.sec,body.has-bg #content .qs-box{background:#0c0c12a6!important}
-body.has-bg.light-mode #content#content .sort-col dl.sortsite.sec,body.has-bg.light-mode #content .qs-box{background:#ffffffc7!important}
+body.has-bg #content#content .sort-col dl.sortsite.sec{background:#0c0c12a6!important}
+body.has-bg.light-mode #content#content .sort-col dl.sortsite.sec{background:#ffffffc7!important}
 /* Colours taken from the owner's photo: near-black, deep red, jacket grey, shirt white */
 :root{--red:#d3142a;--red-d:#8a0010;--ink:#120c0c;--card:#1e1817;--line:#ede6df24;--shirt:#f4eee8}
 body:not(.light-mode){background:var(--ink)!important}
@@ -2498,8 +2481,6 @@ body:not(.light-mode):not(.has-bg) #top-header-bg#top-header-bg{border-bottom-co
 #content#content #page-nav .tl-ic svg [stroke]:not([stroke="#fff"]):not([stroke=none]){stroke:#4a3f3a}
 #content#content #page-nav a:is([aria-current],:hover) .tl-ic svg [fill]:not([fill="#fff"]):not([fill=none]){fill:var(--red-d)}
 #content#content #page-nav a:is([aria-current],:hover) .tl-ic svg [stroke]:not([stroke="#fff"]):not([stroke=none]){stroke:var(--red-d)}
-#content .qs-box:focus-within{border-color:var(--red);box-shadow:0 0 0 3px #d3142a40}
-body:not(.light-mode) #content :is(.qs-box,.qs-list){border-color:var(--line);background:var(--card)}
 body:not(.light-mode):not(.has-bg) #content#content .all-shortcuts-box{border-color:var(--line);background:#1a1413d9;-webkit-backdrop-filter:none;backdrop-filter:none}
 body:not(.light-mode):not(.has-bg) #content#content .page-foot{border-color:var(--line);background:var(--card)}
 body #content#content .sort-col dl.sortsite.sec{--c:#a80012!important}
@@ -2513,6 +2494,18 @@ body:not(.light-mode) #content#content :is(.shortcut-group-title,.sortsite dt a,
 #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel :is(.theme-mini,.radio-icon),#content#content#content .page-foot a[data-social]{background:linear-gradient(165deg,#7a6c65,#3d3531)}
 body.light-mode #prayer-radio-panel#prayer-radio-panel .theme-mini svg{fill:#fff;stroke:#fff}
 #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel .radio-mini.on .radio-icon,#content#content#content .page-foot a[data-social]:is(:hover,:focus-visible){background:linear-gradient(165deg,#ee3345,var(--red-d))}
+#prayer-radio-panel#prayer-radio-panel .rp-radio{background:linear-gradient(150deg,#b00013,#5a0a14)}
+#prayer-radio-panel#prayer-radio-panel #rp-play{background:linear-gradient(165deg,#fff,#ede6df)}
+#prayer-radio-panel#prayer-radio-panel #rp-play svg{fill:var(--red-d)}
+#prayer-radio-panel#prayer-radio-panel .pr-time .pp-ic{--a:#7a6c65!important;--b:#3d3531!important}
+#prayer-radio-panel#prayer-radio-panel .pr-time.next .pp-ic{--a:#ee3345!important;--b:var(--red-d)!important}
+#prayer-radio-panel#prayer-radio-panel .pr-time.next{border-color:var(--red);background:#d3142a2e}
+body.light-mode #prayer-radio-panel#prayer-radio-panel .pr-time.next{background:#fbe6e8}
+#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound-test{border-color:#ede6df40;background:#ede6df1a;color:var(--shirt)!important}
+body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound-test{border-color:#9a001259;background:#fbe6e8;color:var(--red-d)!important}
+@media(hover:hover){#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound-test:hover{background:#d3142a4d}body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sound-test:hover{background:#f6d0d4}}
+body:not(.light-mode) #prayer-radio-panel#prayer-radio-panel .prayer-radio-details{border-color:var(--line);background:#1a1413f7}
+body:not(.light-mode) #prayer-radio-panel#prayer-radio-panel .gov-row select{border-color:#ede6df30;background:#352f2b}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -2627,50 +2620,7 @@ body.light-mode #prayer-radio-panel#prayer-radio-panel .theme-mini svg{fill:#fff
             <center> 
                 <div class="l-wrap"> 
                     <div monkey="hotsites" class="hotsite_wrap"> 
-                        <div class="qs" id="qs" role="search"><div class="qs-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input class="qs-in" id="qs-in" type="search" dir="auto" autocomplete="off" placeholder="اكتب اسم موقع أو ابحث في جوجل" aria-label="اكتب اسم موقع أو ابحث في جوجل" aria-controls="qs-list" aria-expanded="false" role="combobox"></div><div class="qs-list" id="qs-list" role="listbox" hidden></div></div>
-<script>
-(function(){
-  var box=document.getElementById('qs'),inp=document.getElementById('qs-in'),list=document.getElementById('qs-list'),on=0;
-  /* Arabic spellings of sites whose names are written in English */
-  var also={google:'جوجل',facebook:'فيس بوك فيسبوك',youtube:'يوتيوب',instagram:'انستجرام انستا',linkedin:'لينكد ان',x:'تويتر اكس twitter',behance:'بيهانس',pinterest:'بنترست',chatgpt:'شات جي بي تي',gemini:'جيميناي جيمناي',claude:'كلود',shutterstock:'شاترستوك',envato:'انفاتو',udemy:'يوديمي'};
-  function norm(s){return String(s).toLowerCase().replace(/[\u0640\u064b-\u0652\u200d]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
-  function all(){
-    var seen={},out=[];
-    [].forEach.call(document.querySelectorAll('.all-shortcuts-box .hotsite a[href],#fav-grid a[href],.sort-col dl.sortsite dd a[href]'),function(a){
-      if(!/^https?:/i.test(a.href)||seen[a.href])return;
-      var n=(a.querySelector('.link-name')||a).textContent.replace(/\s+/g,' ').trim();if(!n)return;
-      seen[a.href]=1;var d=a.closest('dl'),t=d&&d.querySelector('dt a');
-      out.push({a:a,name:n,key:norm(n+' '+(also[n.toLowerCase()]||'')),where:t?t.textContent.replace(/\u0640|\s*>>\s*/g,'').replace(/\s+/g,' ').trim():''});
-    });
-    return out;
-  }
-  function row(name,note,href,target){
-    var a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('small');
-    a.href=href;if(target){a.target=target;a.rel='noopener'}a.setAttribute('role','option');b.textContent=name;b.dir='auto';s.textContent=note;a.appendChild(b);a.appendChild(s);list.appendChild(a);
-  }
-  function mark(i){var r=list.children;if(!r.length)return;on=(i+r.length)%r.length;[].forEach.call(r,function(e,j){e.classList.toggle('on',j===on);e.setAttribute('aria-selected',j===on)})}
-  function close(){list.hidden=true;inp.setAttribute('aria-expanded','false')}
-  function show(){
-    var q=norm(inp.value);list.textContent='';if(!q)return close();
-    all().map(function(s){var p=(' '+s.key).indexOf(' '+q);return{s:s,r:p===0?0:p>0?1:s.key.indexOf(q)>=0?2:9}}).filter(function(m){return m.r<9}).sort(function(a,b){return a.r-b.r}).slice(0,6).forEach(function(m){row(m.s.name,m.s.where,m.s.a.href,m.s.a.target)});
-    row(inp.value.trim(),'ابحث في جوجل','https://www.google.com/search?q='+encodeURIComponent(inp.value.trim()),'_blank');
-    list.hidden=false;inp.setAttribute('aria-expanded','true');mark(0);
-  }
-  inp.addEventListener('input',show);inp.addEventListener('focus',show);
-  inp.addEventListener('keydown',function(e){
-    if(e.isComposing)return;
-    if(e.key==='Escape'){inp.value='';close()}
-    else if(list.hidden)return;
-    else if(e.key==='ArrowDown'){e.preventDefault();mark(on+1)}
-    else if(e.key==='ArrowUp'){e.preventDefault();mark(on-1)}
-    else if(e.key==='Enter'){e.preventDefault();list.children[on].click()}
-  });
-  list.addEventListener('click',function(){setTimeout(function(){inp.value='';close()},0)});
-  document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))close()});
-  box.addEventListener('focusout',function(e){if(e.relatedTarget&&!box.contains(e.relatedTarget))close()});
-})();
-</script>
-<div class="all-shortcuts-box"><h3 class="shortcut-group-title">التواصل والأخبار والمواقع الأساسية</h3><div id="hotsite" class="hotsite top-shortcuts"> 
+                        <div class="all-shortcuts-box"><h3 class="shortcut-group-title">التواصل والأخبار والمواقع الأساسية</h3><div id="hotsite" class="hotsite top-shortcuts"> 
                             <span> <a target="_blank" href="http://www.google.com.eg/"> <i style="background:var(--im2) no-repeat center center;box-shadow:none;" class="i-hot-sprites i-ar-youtube"></i> 
 	                            			Google</a> </span> 
                             <span> <a target="_blank" href="http://www.facebook.com/"> <i style="background:var(--im3) no-repeat center center;box-shadow:none;" class="i-hot-sprites i-ar-yahoo"></i> 
