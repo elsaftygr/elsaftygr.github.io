@@ -2996,11 +2996,11 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
   <div id="ps-app" class="ps-app">
     <div class="ps-main">
       <div class="ps-bar">
-        <div id="ps-modes" class="ps-set" role="group" aria-label="بتحرّك إيه"><button class="els-btn" type="button" data-m="pose" aria-pressed="true" data-tip="اسحب الإيد أو الرجل أو الراس تتحرك. اسحب الحوض ينزل ويقوم. واسحب الفاضي تلفّ الكاميرا.">الجسم</button><button class="els-btn" type="button" data-m="move" aria-pressed="false" data-tip="اسحب الشخصية أو المكعب عشان تنقله على الأرض.">المكان</button><button class="els-btn" type="button" data-m="cam" aria-pressed="false" data-tip="اسحب في أي حتة تلفّ الكاميرا، والبكرة أو صباعين للتقريب.">الكاميرا</button></div>
+        <div id="ps-modes" class="ps-set" role="group" aria-label="بتحرّك إيه"><button class="els-btn" type="button" data-m="pose" aria-pressed="true" data-tip="دوس على المجسم يتحدد، وزرار Delete يمسحه. اسحب الإيد أو الرجل أو الراس تتحرك، والحوض ينزل ويقوم، والفاضي يلفّ الكاميرا.">الجسم</button><button class="els-btn" type="button" data-m="move" aria-pressed="false" data-tip="اسحب الشخصية أو المكعب عشان تنقله على الأرض، وزرار Delete يمسح اللي محدده.">المكان</button><button class="els-btn" type="button" data-m="cam" aria-pressed="false" data-tip="اسحب في أي حتة تلفّ الكاميرا، والبكرة أو صباعين للتقريب.">الكاميرا</button></div>
         <div class="ps-set"><button id="ps-undo" class="els-btn" type="button" title="رجوع (Ctrl+Z)">رجوع</button><button id="ps-redo" class="els-btn" type="button" title="تقدّم (Ctrl+Y)">تقدّم</button><button id="ps-full" class="els-btn" type="button">كبّر الشاشة</button></div>
       </div>
       <div class="ps-stage"><canvas id="ps-canvas" tabindex="0" aria-label="المجسم ثلاثي الأبعاد"></canvas></div>
-      <p id="ps-tip" class="tp-note">اسحب الإيد أو الرجل أو الراس تتحرك. اسحب الحوض ينزل ويقوم. واسحب الفاضي تلفّ الكاميرا.</p>
+      <p id="ps-tip" class="tp-note">دوس على المجسم يتحدد، وزرار Delete يمسحه. اسحب الإيد أو الرجل أو الراس تتحرك، والحوض ينزل ويقوم، والفاضي يلفّ الكاميرا.</p>
       <div class="ps-bar ps-out"><select id="ps-size" class="els-in" aria-label="حجم الصورة"><option value="1200">صورة 1200 بكسل</option><option value="2400" selected>صورة 2400 بكسل</option><option value="4000">صورة 4000 بكسل</option></select><button id="ps-save" class="els-btn tp-main" type="button">نزّل PNG</button><button id="ps-clip" class="els-btn" type="button">انسخ الصورة</button></div>
       <div id="ps-words" class="ps-words"><div class="ps-bar"><h3>برومبت الوضعية دي</h3><div id="ps-lang" class="tp-tabs" role="tablist" aria-label="لغة الوصف"><button class="tp-tab" type="button" role="tab" data-l="en">English</button><button class="tp-tab" type="button" role="tab" data-l="ar">عربي</button></div></div>
         <textarea id="ps-text" class="els-in" readonly spellcheck="false" aria-label="وصف الوضعية"></textarea>
@@ -4504,7 +4504,7 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
     return{t:t,f:f,r:r,w:w,h:h};
   }
   function start(){
-    gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return false;
+    gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,stencil:true});if(!gl)return false;
     bufs={};SHADE=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE));prog={main:program(FS),floor:program(FG),depth:program(FD),flat:program(FC)};
     shade=target(SHADE);pickBuf=target(0,256,256);
     quad=buffer({v:[-6,0,-6,0,1,0,0,6,0,-6,0,1,0,0,6,0,6,0,1,0,0,-6,0,6,0,1,0,0],i:[0,1,2,0,2,3]});
@@ -4522,6 +4522,15 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
   var ID=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
   function use(p,m){gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.V,false,m);if(p.u.M)gl.uniformMatrix4fv(p.u.M,false,ID);if(p.u.B)gl.uniform1f(p.u.B,1)}
   function meshes(sc,p,before){sc.o.forEach(function(o,i){var w=o.w;gl.uniform1f(p.u.B,TYPES[o.t]?o.b:1);each(o,function(n,b){gl.uniformMatrix4fv(p.u.M,false,w[n]);if(before)before(o,i,n);bind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0)})})}
+  /* Orange line around the chosen item: its shape is marked first, then drawn again shifted a little to every side outside the mark */
+  function outline(o,cam,w,h){
+    var p=prog.flat,one={o:[o]},r=Math.max(2,2.4*w/Math.max(1,cv.clientWidth));
+    gl.disable(gl.DEPTH_TEST);gl.enable(gl.STENCIL_TEST);gl.clear(gl.STENCIL_BUFFER_BIT);
+    gl.colorMask(false,false,false,false);gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);use(p,cam.vp);gl.uniform4f(p.u.K,1,.55,.1,1);meshes(one,p);
+    gl.colorMask(true,true,true,true);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);
+    for(var i=0;i<8;i++){var a=i*Math.PI/4;use(p,mul([1,0,0,0,0,1,0,0,0,0,1,0,2*r*Math.cos(a)/w,2*r*Math.sin(a)/h,0,1],cam.vp));meshes(one,p)}
+    gl.disable(gl.STENCIL_TEST);gl.enable(gl.DEPTH_TEST);
+  }
   function paint(sc,w,h,opt){
     opt=opt||{};sc.o.forEach(function(o){o.w=place(o)});
     var a=sc.l.a*D,e=sc.l.e*D,sun=[sin(a)*cos(e),sin(e),cos(a)*cos(e)],mid=[0,.9,0],R=1.4;
@@ -4537,6 +4546,7 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
       if(opt.grid){p=prog.flat;use(p,cam.vp);gl.uniform4f(p.u.K,.5*.3,.5*.3,.5*.3,.3);bind(lines);gl.drawElements(gl.LINES,lines.n,gl.UNSIGNED_SHORT,0)}
       if(sc.l.s>0){p=prog.floor;use(p,cam.vp);gl.uniformMatrix4fv(p.u.L,false,L);gl.uniform1f(p.u.A,sc.l.s*.75*Math.min(1,sc.l.p));gl.uniform3fv(p.u.O,mid);gl.uniform1i(p.u.S,0);gl.uniform1f(p.u.Z,2.2/SHADE);bind(quad);gl.drawElements(gl.TRIANGLES,quad.n,gl.UNSIGNED_SHORT,0)}
     }
+    if(opt.sel&&sc.o[opt.sel.i])outline(sc.o[opt.sel.i],cam,w,h);
     gl.depthMask(true);return cam;
   }
   /* What is under the pointer: the figures are drawn in number colours in a small hidden picture around it */
@@ -4612,13 +4622,17 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
     }
     show();
   });
-  function finish(e){if(!ptr[e.pointerId])return;delete ptr[e.pointerId];if(drag&&drag.k==='pinch'&&Object.keys(ptr).length){drag={k:'none'};return}drag=null;commit()}
+  function finish(e){if(!ptr[e.pointerId])return;delete ptr[e.pointerId];
+    /* A press on an empty place, without dragging, lets go of the chosen item */
+    if(sel&&mode!=='cam'&&drag&&drag.k==='orbit'&&e.type==='pointerup'){var q=spot(e);if(Math.hypot(q[0]-drag.p[0],q[1]-drag.p[1])<4)sel=null}
+if(drag&&drag.k==='pinch'&&Object.keys(ptr).length){drag={k:'none'};return}drag=null;commit()}
   cv.addEventListener('pointerup',finish);cv.addEventListener('pointercancel',finish);
   var wheelTimer=0;cv.addEventListener('wheel',function(e){e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-240,240)*.0011));draw();clearTimeout(wheelTimer);wheelTimer=setTimeout(commit,300)},{passive:false});
   document.addEventListener('keydown',function(e){
     if(!alive||/^(TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.target.tagName==='INPUT'&&e.target.type!=='range'))return;
     if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();e.shiftKey?travel(next,past):travel(past,next)}
     else if((e.ctrlKey||e.metaKey)&&e.code==='KeyY'){e.preventDefault();travel(next,past)}
+    else if(e.key==='Delete'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){if(e.repeat||drag)return;e.preventDefault();if(sel&&S.o[sel.i])wipe(S.o[sel.i]);else if(S.o.length)say('دوس على المجسم الأول عشان يتحدد، وبعدين Delete.')}
     else if(e.key==='Escape'&&root.classList.contains('ps-full'))full(false);
   });
 
@@ -4762,7 +4776,8 @@ body.light-mode #content#content .sg-box p.sg-say.bad{color:#a30014!important}
   slider(el('ps-item'),'لفّه',-180,180,1,function(){var o=current();return o?wrap(o.r%360):null},function(v){current().r=v},'°');
   slider(el('ps-item'),'ارفعه',0,2,.01,function(){var o=current();return!o?null:TYPES[o.t]?clamp(lowest(o,place(o)),0,2):o.y},function(v){var o=current();if(TYPES[o.t]){settle(o,true);o.p[1]+=v/(o.s*TYPES[o.t].s)}else o.y=v});
   el('ps-copy').onclick=function(){var o=current();if(!o||S.o.length>=8)return;var n=JSON.parse(JSON.stringify(o));n.x=clamp(o.x+.8,-5,5);S.o.push(cleanItem(n,0));sel={i:S.o.length-1,n:'hips'};commit()};
-  el('ps-del').onclick=function(){var o=current();if(!o)return;S.o.splice(S.o.indexOf(o),1);sel=null;commit()};
+  function wipe(o){S.o.splice(S.o.indexOf(o),1);sel=null;commit();say('اتمسح.',function(){travel(past,next)})}
+  el('ps-del').onclick=function(){var o=current();if(o)wipe(o)};
   el('ps-new').onclick=function(){S=cleanScene({});S.o=[figure('man',0)];sel=null;commit();say('مشهد جديد.',function(){travel(past,next)})};
   /* toolbar */
   [].forEach.call(el('ps-modes').children,function(b){b.onclick=function(){mode=b.getAttribute('data-m');[].forEach.call(el('ps-modes').children,function(x){x.setAttribute('aria-pressed',x===b)});el('ps-tip').textContent=b.getAttribute('data-tip');draw()}});
