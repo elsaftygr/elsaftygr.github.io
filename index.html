@@ -2588,6 +2588,63 @@ body.light-mode #content #ts-list button:not([aria-pressed=true]){background:#00
 body.light-mode #content #ts-btn .disc{fill:#00000008}body.light-mode #content #ts-btn:active .disc,body.light-mode #content #ts-btn.full .disc{fill:#b0001321}
 @media(prefers-reduced-motion:no-preference){#content #ts-btn .bd.pop{transform-box:fill-box;transform-origin:center;animation:wdPop .28s ease-out}@keyframes wdPop{0%{transform:scale(1)}45%{transform:scale(1.5)}100%{transform:scale(1)}}}
 @media(max-width:760px){#content .wd-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"verse" "beads" "list";grid-template-rows:none;gap:12px}#content #wd-aya{font-size:27px}#content .wd-verse{padding:20px 14px 14px}#content #ts-btn{max-width:330px}}
+/* Shared: a row of choices, and the "copied" message as a pill */
+#content .ch-row{display:flex;flex-wrap:wrap;gap:6px}
+#content .ch-row button{min-height:38px;padding:4px 16px;border:1px solid #ffffff2e;border-radius:20px;background:#ffffff0d;color:inherit;font:600 13px/1.4 var(--ui);cursor:pointer}
+#content .ch-row button:hover{border-color:#ffffff66}
+#content#content .ch-row button[aria-pressed=true]{border-color:#b00013;background:#b00013;color:#fff!important}
+#content #tools-msg:not(:empty){position:fixed;z-index:10002;bottom:24px;left:50%;margin:0;padding:10px 22px;transform:translateX(-50%);border:1px solid #ffffff33;border-radius:24px;background:#2b2321;color:#fff!important;font:600 14px/1.5 var(--ui);box-shadow:0 10px 30px #000a}
+/* Sizes: every size drawn in its real proportions */
+#content #size-list,#content #pt-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}#content #size-list{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#content #size-list li{display:block;margin:0;padding:0;border:0}
+#content#content .sz-tile{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;height:100%;margin:0;padding:14px 8px 12px;border:1px solid #ffffff1f;border-radius:16px;background:#ffffff0a;color:inherit;font:400 13px/1.5 var(--ui);text-align:center!important;cursor:pointer}
+#content#content .sz-tile:hover{border-color:#e5293d;background:#b0001326}
+#content .sz-box{display:grid;place-items:center;width:100%;height:104px;margin-bottom:8px}
+#content .sz-box i{display:grid;place-items:center;border:1.500px solid #ff8f98;border-radius:5px;background:linear-gradient(145deg,#e5293d,#7d000f);box-shadow:0 6px 16px #0007;transition:transform .15s}
+#content .sz-tile:hover .sz-box i{transform:scale(1.06)}
+#content .sz-box i.cut{border:1.500px dashed #b3a8a1;border-radius:3px;background:none;box-shadow:none}#content .sz-box i.cut>i{border:0;border-radius:1px;background:linear-gradient(145deg,#fff,#cfc6c0)}
+#content .sz-box i.paper{border:0;border-radius:2px;background:linear-gradient(145deg,#fff,#cfc6c0)}
+#content .sz-tile b{direction:ltr;unicode-bidi:isolate;font:700 15px/1.5 var(--ui);white-space:nowrap}#content .sz-tile small{font-size:12px;opacity:.7}#content .sz-tile small bdi{white-space:nowrap}
+#content .sz-conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;align-items:center}
+#content .sz-prev{display:grid;justify-items:center;gap:10px;padding:16px 10px 12px;border-radius:16px;background:#ffffff0a}#content .sz-prev .sz-box{height:170px;margin:0}#content #sz-say{direction:ltr;margin:0;font:600 14px/1.5 var(--ui);text-align:center!important}
+#content .sz-form{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 12px;align-items:center}#content .sz-form>span{font-size:13px;opacity:.75;text-align:center}
+#content .sz-form .els-in{width:100%;min-width:0;margin:0;font-size:16px;text-align:center;direction:ltr;appearance:textfield;-moz-appearance:textfield}#content .sz-form .els-in::-webkit-inner-spin-button{display:none}
+#content .sz-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#content .sz-dpi{margin-bottom:16px}#content .sz-lab{margin:0 0 6px;font-size:13px;opacity:.75}
+/* Colours */
+#content #im-card{padding:16px}#content .im-drop{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 16px;border:2px dashed #ffffff33;border-radius:18px;background:#ffffff08;text-align:center;cursor:pointer}
+#content #im-card.over .im-drop,#content .im-drop:hover{border-color:#e5293d;background:#b000131f}#content .im-drop svg{width:46px;height:46px;fill:none;stroke:#e5293d;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}#content .im-drop p{margin:0;font-size:13px;opacity:.8;text-align:center!important}
+#content #im-card.has .im-drop{flex-direction:row;justify-content:center;padding:10px 14px;margin-bottom:14px}#content #im-card.has .im-drop svg{width:26px;height:26px}
+#content #im-card .tp-image{display:none}#content #im-card.has .tp-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}#content #im-view{display:none}
+#content #im-show{display:block;max-width:100%;max-height:300px;margin:0 auto;border-radius:14px}
+#content #im-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#content #im-list .tp-swatch{border-radius:14px;padding-bottom:8px}#content #im-list .tp-swatch span{height:78px;margin-bottom:8px}#content #im-all{margin-top:12px}
+#content .cl-big{position:relative;display:grid;place-content:center;gap:2px;height:150px;border-radius:16px;box-shadow:inset 0 0 0 1px #ffffff2b;text-align:center;cursor:pointer}
+#content .cl-big b{direction:ltr;font:700 30px/1.3 var(--ui)}#content .cl-big small{font-size:12px;opacity:.85}#content#content .cl-big :is(b,small){color:inherit!important;text-align:center}
+#content .cl-big input{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer}#content .cl-big:focus-within{outline:2px solid #5aa9ff;outline-offset:2px}
+#content #color-shades{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));height:44px;margin:10px 0 12px;overflow:hidden;border-radius:12px}#content #color-shades button{min-width:0;padding:0;border:0;border-radius:0;cursor:pointer;transition:transform .12s}#content #color-shades button:hover{transform:scaleY(1.2)}#content #color-shades button.me{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #0008}
+#content #color-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}#content #color-list li{display:block;margin:0;padding:0;border:0}#content #color-list .els-copy{align-items:center;padding:10px 14px;border-radius:12px;background:#ffffff0d;font-size:14px}#content #color-list .els-copy:hover{background:#b0001333}#content #color-list .els-copy b{margin-inline-start:auto}#content #color-list .els-copy::after{content:"نسخ";padding:0 9px;border:1px solid #ffffff2e;border-radius:10px;font-size:11px;line-height:20px;opacity:.75}
+#content #ct-sample{display:grid;place-content:center;min-height:150px;margin:0 0 12px;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px #ffffff2b;font-size:17px}#content #ct-sample b{font-size:32px;line-height:1.4}
+#content .ct-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}#content .ct-pair label{display:block;margin:0 0 4px;font-size:13px;opacity:.75}#content .ct-pair .els-row{gap:6px;margin:0;flex-wrap:nowrap}#content .ct-pair .els-in{min-width:0}#content #ct-swap{min-width:44px;padding:0;font-size:18px}
+#content #tool-colors .tp-total{margin:12px 0;padding:10px 16px;border-radius:14px}#content #tool-colors #ct-ratio{font-size:26px}
+#content #ct-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}#content #ct-list li{display:flex;align-items:center;gap:8px;margin:0;padding:8px 14px;border:0;border-radius:12px;background:#ffffff0d}
+#content#content #ct-list .tp-when{padding:2px 12px;border-radius:14px;background:#0b6b2e;color:#fff!important;font-weight:600}#content #ct-list .tp-when::before{content:"✓ "}#content#content #ct-list .tp-when.late{background:#a81e1e}#content #ct-list .tp-when.late::before{content:"✕ "}
+#content #tool-colors .tp-grid{align-items:stretch}
+/* Prompt choices: picture beside its name, chosen ones stand out */
+#content .pr-fields{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#content#content .pr-card{display:grid;flex:1 1 172px;grid-template-columns:60px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 12px;align-items:center;max-width:260px;padding:7px;border:1px solid #ffffff1f;border-radius:16px;background:#ffffff0a}
+#content#content .pr-card[hidden]{display:none}
+#content#content .pr-card>.pr-pic{grid-area:1/1/3/2;width:60px;height:60px;margin:0;border-radius:11px}
+#content#content .pr-card>b{grid-area:1/2;align-self:end;margin:0;font:400 12px/1.5 var(--ui);opacity:.7;text-align:right}#content#content .pr-card>span:last-child{grid-area:2/2;align-self:start;font:600 14px/1.5 var(--ui);text-align:right}
+#content#content .pr-card:hover{border-color:#ffffff66}#content#content .pr-card.set{border-color:#e5293d80}#content#content .pr-card.set>span:last-child{color:#ff9aa2!important}
+#content#content .pr-card[aria-expanded=true]{border-color:#e5293d;background:#b0001340;box-shadow:0 0 0 1px #e5293d}
+#content .pr-card .pr-pic.is-auto{position:relative}#content .pr-card .pr-pic.is-auto canvas{filter:grayscale(1);opacity:.38}#content .pr-card .pr-pic.is-auto::after{content:"✨";position:absolute;inset:0;display:grid;place-items:center;font:20px/1 "Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#content .pr-tiles{border-color:#ffffff1f;border-radius:18px}#content .pr-tile{border-radius:14px}#content#content .pr-tile[aria-pressed=true]{border-color:#e5293d;background:#b00013}
+#content#content :is(.sz-lab,.ct-pair label){text-align:right!important}
+/* Light look */
+body.light-mode #content :is(.ch-row button:not([aria-pressed=true]),.sz-tile,.sz-prev,.im-drop,#color-list .els-copy,#ct-list li,.pr-card:not([aria-expanded=true])){border-color:#0002;background:#0000000a}
+body.light-mode #content :is(.im-drop){border-color:#0004}body.light-mode #content #color-list .els-copy::after{border-color:#0003}
+body.light-mode #content#content .pr-card.set>span:last-child{color:#a3001a!important}body.light-mode #content#content .pr-card[aria-expanded=true]{background:#fbe3e6}
+body.light-mode #content .sz-box i:is(.paper,.cut>i){background:linear-gradient(145deg,#fff,#e4ddd8);box-shadow:0 2px 8px #0004}body.light-mode #content .sz-box i.cut{border-color:#8b7f78}
+@media(max-width:760px){#content #size-list,#content #pt-body{grid-template-columns:1fr 1fr}#content .sz-conv{grid-template-columns:minmax(0,1fr);gap:16px}#content #im-card.has .tp-image{grid-template-columns:minmax(0,1fr)}#content#content .pr-card{flex:1 1 calc(50% - 8px);max-width:none;grid-template-columns:52px minmax(0,1fr);gap:0 9px}#content#content .pr-card>.pr-pic{width:52px;height:52px}#content .ch-row button{padding:4px 13px}#content #tool-colors .tp-grid{gap:12px}#content #im-card.has .im-drop svg{display:none}#content .ct-pair .els-in[type=text]{padding-inline:5px;font-size:14px;text-align:center}#content .ct-pair input[type=color].els-in{flex-basis:38px;width:38px}#content .ct-pair{gap:6px}#content #ct-swap{min-width:38px}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -2961,43 +3018,48 @@ body.light-mode #content #ts-btn .disc{fill:#00000008}body.light-mode #content #
   </div>
 </section>
 
-<section id="tool-sizes" class="tp-tool"><h2>المقاسات</h2><p class="tp-hint">دوس على أي مقاس سوشيال ميديا عشان تنسخه.</p>
-  <div class="tp-grid">
-    <div class="els-card"><h3>سوشيال ميديا (بكسل)</h3>
-      <div class="els-row"><select id="size-platform" class="els-in" aria-label="المنصة"></select></div>
-      <ul id="size-list" class="els-list"></ul>
-      <p id="tools-msg" class="els-msg" role="status"></p>
-    </div>
-    <div class="els-card"><h3>تحويل سم وبكسل</h3>
-      <div class="els-row"><label for="px-dpi">الدقة DPI</label><select id="px-dpi" class="els-in"><option value="72">72</option><option value="96">96</option><option value="150">150</option><option value="300" selected>300 (طباعة)</option></select></div>
-      <div class="els-row"><label for="cm-w">العرض سم</label><input id="cm-w" class="els-in" type="number" min="0" step="any" value="21"><label for="px-w">بكسل</label><input id="px-w" class="els-in" type="number" min="0" step="1"></div>
-      <div class="els-row"><label for="cm-h">الطول سم</label><input id="cm-h" class="els-in" type="number" min="0" step="any" value="29.7"><label for="px-h">بكسل</label><input id="px-h" class="els-in" type="number" min="0" step="1"></div>
+<section id="tool-sizes" class="tp-tool"><h2>المقاسات</h2><p class="tp-hint">كل مقاس مرسوم بنسبته الحقيقية. دوس عليه عشان تنسخه.</p>
+  <div class="els-card"><h3>سوشيال ميديا (بكسل)</h3>
+    <div id="size-platform" class="ch-row" role="group" aria-label="المنصة"></div>
+    <ul id="size-list"></ul>
+    <p id="tools-msg" class="els-msg" role="status"></p>
+  </div>
+  <div class="els-card"><h3>تحويل سم وبكسل</h3>
+    <div class="sz-conv">
+      <div class="sz-prev"><span id="sz-paper" class="sz-box"></span><p id="sz-say"></p></div>
+      <div>
+        <p class="sz-lab">الدقة (DPI)</p><div id="px-dpi" class="ch-row sz-dpi" role="group" aria-label="الدقة DPI"><button type="button" data-v="72">72</button><button type="button" data-v="96">96</button><button type="button" data-v="150">150</button><button type="button" data-v="300">300 طباعة</button></div>
+        <div class="sz-form"><span></span><span>سم</span><span>بكسل</span>
+          <span>العرض</span><input id="cm-w" class="els-in" type="number" min="0" step="any" value="21" aria-label="العرض سم"><input id="px-w" class="els-in" type="number" min="0" step="1" aria-label="العرض بكسل">
+          <span>الطول</span><input id="cm-h" class="els-in" type="number" min="0" step="any" value="29.7" aria-label="الطول سم"><input id="px-h" class="els-in" type="number" min="0" step="1" aria-label="الطول بكسل"></div>
+        <div class="sz-act"><button id="sz-copy" class="els-btn tp-main" type="button">انسخ البكسل</button><button id="sz-turn" class="els-btn" type="button">اقلب العرض والطول</button></div>
+      </div>
     </div>
   </div>
   <div class="els-card"><h3>مطبوعات</h3>
-    <table class="tp-table"><thead><tr><th>النوع</th><th>المقاس سم</th><th>مع القص سم</th><th>بكسل</th></tr></thead><tbody id="pt-body"></tbody></table>
-    <p class="tp-note">دي المقاسات الشائعة. راجع المقاس والقص مع المطبعة قبل التنفيذ.</p>
+    <div id="pt-body"></div>
+    <p class="tp-note">الخط المتقطع هو زيادة القص. دي المقاسات الشائعة، فراجع المقاس والقص مع المطبعة قبل التنفيذ.</p>
   </div>
 </section>
 
 <section id="tool-colors" class="tp-tool"><h2>الألوان</h2><p class="tp-hint">طلّع ألوان أي صورة، أو اختار لون وانسخ الكود بضغطة، أو اتأكد إن الكلام مقروء على الخلفية.</p>
   <div id="im-card" class="els-card"><h3>ألوان من صورة</h3>
-    <div class="els-row tp-row"><button id="im-pick" class="els-btn tp-main" type="button">اختار صورة</button><button id="im-all" class="els-btn" type="button" hidden>نسخ كل الألوان</button><input id="im-file" type="file" accept="image/*" aria-label="ملف الصورة" hidden></div>
-    <div class="tp-image"><canvas id="im-view" hidden></canvas><div id="im-list"></div></div>
-    <p class="tp-note">تقدر كمان تسحب الصورة هنا أو تلصقها بـ Ctrl+V. الصورة بتفضل على جهازك.</p>
+    <div class="im-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l4.500-5 4 4 2.500-2.500L20 17M15.500 9.500h.010"/></svg><button id="im-pick" class="els-btn tp-main" type="button">اختار صورة</button><p>أو اسحبها هنا، أو الصقها بـ Ctrl+V. الصورة بتفضل على جهازك.</p><input id="im-file" type="file" accept="image/*" aria-label="ملف الصورة" hidden></div>
+    <div class="tp-image"><canvas id="im-view" hidden></canvas><canvas id="im-show"></canvas><div><div id="im-list"></div><button id="im-all" class="els-btn" type="button" hidden>نسخ كل الألوان</button></div></div>
   </div>
   <div class="tp-grid">
-    <div class="els-card"><h3>تحويل اللون</h3>
-      <div class="els-row"><input id="color-pick" class="els-in" type="color" value="#2385f5" aria-label="اختيار لون"><input id="color-hex" class="els-in" type="text" dir="ltr" maxlength="7" value="#2385F5" aria-label="كود HEX"></div>
-      <ul id="color-list" class="els-list"></ul>
-      <p class="tp-note">قيم CMYK تقريبية، راجعها في برنامج التصميم قبل الطباعة.</p>
+    <div class="els-card"><h3>اختار لون</h3>
+      <div id="color-big" class="cl-big"><b id="color-name"></b><small>دوس لاختيار لون</small><input id="color-pick" type="color" value="#2385f5" aria-label="اختيار لون"></div>
+      <div id="color-shades" role="group" aria-label="درجات اللون"></div>
+      <input id="color-hex" class="els-in" type="text" dir="ltr" maxlength="7" value="#2385F5" aria-label="كود HEX" style="width:100%;box-sizing:border-box;text-align:center">
+      <ul id="color-list"></ul>
+      <p class="tp-note">الشريط فيه درجات اللون من الفاتح للغامق، دوس على أي درجة تتنسخ. قيم CMYK تقريبية، راجعها في برنامج التصميم قبل الطباعة.</p>
     </div>
     <div class="els-card"><h3>هل الكلام مقروء؟</h3>
-      <div class="els-row"><label for="ct-f">الكلام</label><input id="ct-fp" class="els-in" type="color" aria-label="اختيار لون الكلام"><input id="ct-f" class="els-in" type="text" dir="ltr" maxlength="7" value="#FFFFFF"></div>
-      <div class="els-row"><label for="ct-b">الخلفية</label><input id="ct-bp" class="els-in" type="color" aria-label="اختيار لون الخلفية"><input id="ct-b" class="els-in" type="text" dir="ltr" maxlength="7" value="#2385F5"></div>
       <div id="ct-sample" class="tp-sample"><b>عنوان كبير</b>كلام عادي للقراءة</div>
+      <div class="ct-pair"><div><label for="ct-f">الكلام</label><div class="els-row"><input id="ct-fp" class="els-in" type="color" aria-label="اختيار لون الكلام"><input id="ct-f" class="els-in" type="text" dir="ltr" maxlength="7" value="#FFFFFF"></div></div><button id="ct-swap" class="els-btn" type="button" title="بدّل اللونين" aria-label="بدّل اللونين">⇄</button><div><label for="ct-b">الخلفية</label><div class="els-row"><input id="ct-bp" class="els-in" type="color" aria-label="اختيار لون الخلفية"><input id="ct-b" class="els-in" type="text" dir="ltr" maxlength="7" value="#2385F5"></div></div></div>
       <div class="tp-total"><span>نسبة التباين</span><b id="ct-ratio" dir="ltr"></b></div>
-      <ul id="ct-list" class="els-list"></ul>
+      <ul id="ct-list"></ul>
     </div>
   </div>
 </section>
@@ -3869,7 +3931,7 @@ body.light-mode #content #ts-btn .disc{fill:#00000008}body.light-mode #content #
     img.onerror=function(){URL.revokeObjectURL(url);toast('الصورة دي ما اتفتحتش. جرّب PNG أو JPG.')};
     img.onload=function(){
       var w=img.naturalWidth||150,h=img.naturalHeight||150,k=Math.min(1,150/Math.max(w,h)),c=el('im-view'),x=c.getContext('2d',{willReadFrequently:true});
-      c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));x.drawImage(img,0,0,c.width,c.height);var big=el('im-show'),z=Math.min(1,900/Math.max(w,h));big.width=Math.max(1,Math.round(w*z));big.height=Math.max(1,Math.round(h*z));big.getContext('2d').drawImage(img,0,0,big.width,big.height);el('im-card').classList.add('has');URL.revokeObjectURL(url);
       var list=mainColors(x.getImageData(0,0,c.width,c.height).data),box=el('im-list');box.textContent='';c.hidden=false;
       if(!list.length)toast('الصورة شفافة كلها، مفيش ألوان.');
       list.forEach(function(hex){
@@ -3880,10 +3942,10 @@ body.light-mode #content #ts-btn .disc{fill:#00000008}body.light-mode #content #
     };
     img.src=url;
   }
-  el('im-pick').onclick=function(){el('im-file').click()};
+  el('im-pick').onclick=function(e){e.stopPropagation();el('im-file').click()};document.querySelector('#im-card .im-drop').onclick=function(e){if(e.target!==el('im-file'))el('im-file').click()};
   el('im-file').onchange=function(){var f=this.files[0];if(f)readImage(f);this.value=''};
-  el('im-card').addEventListener('dragover',function(e){e.preventDefault()});
-  el('im-card').addEventListener('drop',function(e){e.preventDefault();readImage(e.dataTransfer.files[0])});
+  el('im-card').addEventListener('dragover',function(e){e.preventDefault();this.classList.add('over')});el('im-card').addEventListener('dragleave',function(e){if(!this.contains(e.relatedTarget))this.classList.remove('over')});
+  el('im-card').addEventListener('drop',function(e){e.preventDefault();this.classList.remove('over');readImage(e.dataTransfer.files[0])});
   document.addEventListener('paste',function(e){
     if(!el('tool-colors').offsetHeight||!e.clipboardData)return;
     var f=[].filter.call(e.clipboardData.files,function(f){return f.type.indexOf('image/')===0})[0];if(f){e.preventDefault();readImage(f)}
@@ -4015,14 +4077,10 @@ body.light-mode #content #ts-btn .disc{fill:#00000008}body.light-mode #content #
     var x=lum(f),y=lum(b),r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);el('ct-ratio').textContent=(Math.floor(r*100)/100).toFixed(2)+' : 1';
     [['الكلام العادي',4.5],['العناوين الكبيرة',3],['مستوى ممتاز للكلام العادي',7]].forEach(function(t){var li=make('li'),ok=r>=t[1];li.appendChild(make('span','tp-text',t[0]+' (المطلوب '+t[1]+')'));li.appendChild(make('span','tp-when'+(ok?'':' late'),ok?'مقروء':'ضعيف'));l.appendChild(li)});
   }
+  el('ct-swap').onclick=function(){var v=el('ct-f').value;el('ct-f').value=el('ct-b').value;el('ct-b').value=v;drawContrast()};
   ['f','b'].forEach(function(k){el('ct-'+k).addEventListener('input',drawContrast);el('ct-'+k+'p').addEventListener('input',function(){el('ct-'+k).value=this.value.toUpperCase();drawContrast()})});
 
-  /* Print sizes: name, width, height, bleed each side (cm), dpi */
-  [['كارت شخصي',9,5,.3,300],['استيكر',5,5,.3,300],['ظرف DL',22,11,.3,300],['فلاير A5',14.8,21,.3,300],['فلاير A4',21,29.7,.3,300],['بروشور 3 طيات مفرود',29.7,21,.3,300],['بوستر A3',29.7,42,.3,300],['رول أب',85,200,0,150],['بانر 3 × 1 متر',300,100,0,72]].forEach(function(p){
-    var tr=make('tr'),w=p[1]+2*p[3],h=p[2]+2*p[3];function px(c){return Math.round(c/2.54*p[4])}function n(c){return String(+c.toFixed(1))}
-    function cell(t){var td=make('td'),b=make('bdi','',t);b.dir='ltr';td.appendChild(b);tr.appendChild(td)}
-    tr.appendChild(make('td','',p[0]));cell(n(p[1])+' × '+n(p[2]));cell(p[3]?n(w)+' × '+n(h):'-');cell(px(w)+' × '+px(h)+' ('+p[4]+' dpi)');el('pt-body').appendChild(tr);
-  });
+
 
   /* Daily verse and dhikr */
   var ayat=[['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح 5'],['وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق 3'],['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد 28'],['وَقُلْ رَبِّ زِدْنِي عِلْمًا','طه 114'],['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا','البقرة 286'],['فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ','البقرة 152'],['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة 153'],['لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ','إبراهيم 7'],['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ','الحديد 4'],['ادْعُونِي أَسْتَجِبْ لَكُمْ','غافر 60'],['وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ','هود 88'],['إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ','التوبة 120'],['إِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح 6']];
@@ -4919,7 +4977,7 @@ render();
   function cards(){
     if(!window.elsThumb||!document.body.classList.contains('tools-view')||!box.classList.contains('on'))return;
     var seen=KEYS.filter(function(n){return!hiddenField(n)});if(seen.indexOf(openField)<0)openField=seen[0];
-    KEYS.forEach(function(n){var b=el('prc-'+n);b.hidden=hiddenField(n);b.setAttribute('aria-expanded',n===openField);b.lastChild.textContent=S.f[n]===undefined?(n==='space'?'من غير':'تلقائي'):F[n][1][S.f[n]][0];put(b.children[1],picOf(n),n==='space'?'–':'✨')});
+    KEYS.forEach(function(n){var b=el('prc-'+n);b.hidden=hiddenField(n);b.setAttribute('aria-expanded',n===openField);b.lastChild.textContent=S.f[n]===undefined?(n==='space'?'من غير':'تلقائي'):F[n][1][S.f[n]][0];var own=picOf(n),any=own||(n==='space'?null:pic(n,0));b.classList.toggle('set',S.f[n]!==undefined);put(b.children[1],any,n==='space'?'–':'✨');b.children[1].classList.toggle('is-auto',!own&&!!any)});
     var t=el('pr-tiles');
     if(t.getAttribute('data-n')!==openField){
       t.setAttribute('data-n',openField);t.textContent='';t.setAttribute('aria-label',F[openField][0]);
@@ -5744,10 +5802,17 @@ if(drag&&drag.k==='pinch'&&Object.keys(ptr).length){drag={k:'none'};return}drag=
     'Pinterest':[['بن','1000 × 1500'],['بن مربع','1000 × 1000']],
     'WhatsApp':[['حالة','1080 × 1920'],['صورة البروفايل','500 × 500']]
   };
-  var platform=el('size-platform');
-  Object.keys(sizes).forEach(function(k){platform.appendChild(new Option(k,k))});
-  function drawSizes(){var l=el('size-list');l.textContent='';sizes[platform.value].forEach(function(s){copyRow(l,s[0],s[1])})}
-  platform.onchange=drawSizes;drawSizes();
+  /* A box drawn in the real proportions of w x h, inside max x max */
+  function shape(w,h,max,cls){var i=make('i',cls||''),z=max/Math.max(w,h);i.style.width=Math.max(4,Math.round(w*z))+'px';i.style.height=Math.max(4,Math.round(h*z))+'px';return i}
+  function ratio(w,h){function g(a,b){return b?g(b,a%b):a}var d=g(w,h);return w/d<=21&&h/d<=21?w/d+':'+h/d:w>h?(w/h).toFixed(1)+':1':'1:'+(h/w).toFixed(1)}
+  function boxed(i){var s=make('span','sz-box');s.appendChild(i);return s}
+  function choices(box,list,now,pick){list.forEach(function(k){var b=make('button','',k);b.type='button';b.onclick=function(){pick(k)};box.appendChild(b)});return function(v){[].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-v')||b.textContent)===String(v)))})}}
+  var sizeNow='Instagram',markSize=choices(el('size-platform'),Object.keys(sizes),sizeNow,function(k){sizeNow=k;drawSizes()});
+  function drawSizes(){
+    var l=el('size-list');l.textContent='';markSize(sizeNow);
+    sizes[sizeNow].forEach(function(s){var li=make('li'),b=make('button','sz-tile'),p=s[1].split(' × ').map(Number);b.type='button';b.title='اضغط للنسخ';b.appendChild(boxed(shape(p[0],p[1],96)));b.appendChild(make('span','',s[0]));b.appendChild(make('b','',s[1]));var r=make('small');r.appendChild(make('bdi','',ratio(p[0],p[1])));b.appendChild(r);b.onclick=function(){copy(s[1])};li.appendChild(b);l.appendChild(li)});
+  }
+  drawSizes();
 
   var pick=el('color-pick'),hex=el('color-hex'),colorList=el('color-list');
   function drawColor(){
@@ -5760,16 +5825,34 @@ if(drag&&drag.k==='pinch'&&Object.keys(ptr).length){drag={k:'none'};return}drag=
     copyRow(colorList,'HEX','#'+h.toUpperCase());
     copyRow(colorList,'RGB',r+', '+g+', '+b);
     copyRow(colorList,'CMYK',ink(r)+', '+ink(g)+', '+ink(b)+', '+Math.round(k*100));
+    var big=el('color-big'),dark=(r*299+g*587+b*114)/1000>150,code='#'+h.toUpperCase();big.style.background=code;big.style.setProperty('color',dark?'#111':'#fff','important');el('color-name').textContent=code;
+    var bar=el('color-shades');bar.textContent='';[.8,.6,.4,.2,0,-.2,-.4,-.6,-.8].forEach(function(t){
+      var c='#'+[r,g,b].map(function(v){v=Math.round(t>0?v+(255-v)*t:v*(1+t));return('0'+v.toString(16)).slice(-2)}).join('').toUpperCase(),x=make('button',t?'':'me');x.type='button';x.style.background=c;x.title=c;x.setAttribute('aria-label','نسخ '+c);x.onclick=function(){copy(c)};bar.appendChild(x);
+    });
   }
   hex.oninput=drawColor;pick.oninput=function(){hex.value=pick.value.toUpperCase();drawColor()};drawColor();
 
-  var dpi=el('px-dpi');
+  var dpiNow=300,markDpi=choices(el('px-dpi'),[],0,null),refill=[];
+  [].forEach.call(el('px-dpi').children,function(b){b.onclick=function(){dpiNow=+b.getAttribute('data-v');markDpi(dpiNow);refill.forEach(function(f){f()});drawPaper()}});markDpi(dpiNow);
+  function drawPaper(){var w=+el('cm-w').value,h=+el('cm-h').value,p=el('sz-paper');p.textContent='';if(w>0&&h>0)p.appendChild(shape(w,h,160,'paper'));el('sz-say').textContent=w>0&&h>0?el('px-w').value+' × '+el('px-h').value+' px':'-'}
   ['w','h'].forEach(function(s){
     var cm=el('cm-'+s),px=el('px-'+s);
-    function toPx(){px.value=cm.value===''?'':Math.round(cm.value/2.54*dpi.value)}
-    cm.addEventListener('input',toPx);dpi.addEventListener('change',toPx);
-    px.addEventListener('input',function(){cm.value=px.value===''?'':+(px.value/dpi.value*2.54).toFixed(2)});
+    function toPx(){px.value=cm.value===''?'':Math.round(cm.value/2.54*dpiNow)}
+    refill.push(toPx);cm.addEventListener('input',function(){toPx();drawPaper()});
+    px.addEventListener('input',function(){cm.value=px.value===''?'':+(px.value/dpiNow*2.54).toFixed(2);drawPaper()});
     toPx();
+  });
+  drawPaper();
+  el('sz-copy').onclick=function(){if(el('px-w').value&&el('px-h').value)copy(el('px-w').value+' × '+el('px-h').value)};
+  el('sz-turn').onclick=function(){['cm-','px-'].forEach(function(k){var a=el(k+'w'),b=el(k+'h'),v=a.value;a.value=b.value;b.value=v});drawPaper()};
+
+  /* Print sizes: name, width, height, bleed each side (cm), dpi */
+  [['كارت شخصي',9,5,.3,300],['استيكر',5,5,.3,300],['ظرف DL',22,11,.3,300],['فلاير A5',14.8,21,.3,300],['فلاير A4',21,29.7,.3,300],['بروشور 3 طيات مفرود',29.7,21,.3,300],['بوستر A3',29.7,42,.3,300],['رول أب',85,200,0,150],['بانر 3 × 1 متر',300,100,0,72]].forEach(function(p){
+    var b=make('button','sz-tile'),w=p[1]+2*p[3],h=p[2]+2*p[3],i=shape(p[1],p[2],88,'paper'),o=i,q,m;function px(c){return Math.round(c/2.54*p[4])}function n(c){return String(+c.toFixed(1))}
+    if(p[3]){i.className='';o=make('i','cut');o.style.padding='4px';o.appendChild(i)}
+    q=px(w)+' × '+px(h);b.type='button';b.title='اضغط لنسخ البكسل';b.appendChild(boxed(o));b.appendChild(make('span','',p[0]));b.appendChild(make('b','',n(p[1])+' × '+n(p[2])+' cm'));
+    m=make('small','',p[3]?'مع القص ':'من غير قص');if(p[3])m.appendChild(make('bdi','',n(w)+' × '+n(h)));b.appendChild(m);m=make('small');m.appendChild(make('bdi','',q+' px · '+p[4]+' dpi'));m.firstChild.dir='ltr';b.appendChild(m);
+    b.onclick=function(){copy(q)};el('pt-body').appendChild(b);
   });
 
   /* Governorate and weather */
