@@ -2715,6 +2715,17 @@ body.light-mode #prayer-radio-panel#prayer-radio-panel .rs-box{border-color:#000
 body.light-mode #rs-card{border-color:#00000018;background:#fff;color:#171717;box-shadow:0 14px 44px #0004}body.light-mode #rs-card .rs-late{color:#171717;background:#0000000f}
 #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try{border:1px solid #ede6df40;background:#ede6df1a;box-shadow:none;color:var(--shirt)!important}#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try:hover{background:#d3142a4d}
 body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try{border-color:#9a001259;background:#fbe6e8;color:var(--red-d)!important}body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try:hover{background:#f6d0d4}
+#content#content#content .sg-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:560px;margin:0 auto var(--gap);padding:12px 14px 14px;border-radius:18px}
+body.tools-view #content#content#content .sg-box{display:none}
+#content#content#content .sg-box :is(h3,p){grid-column:1/-1;margin:0}
+#content#content#content .sg-box h3{font-size:14px}
+#content#content#content .sg-box textarea{grid-column:1;height:42px;min-height:42px;padding:8px 12px;border-radius:12px;font-size:14px;resize:none}
+#content#content#content .sg-box:focus-within textarea,#content#content#content .sg-box textarea:not(:placeholder-shown){height:84px;min-height:84px}
+#content#content#content .sg-row{display:contents}
+#content#content#content .sg-row input{grid-column:1/-1;grid-row:3;width:100%;height:42px;padding:8px 12px;border-radius:12px;font-size:14px}
+#content#content#content .sg-row button{grid-column:2;grid-row:2;width:auto;height:42px;padding:0 24px;border-radius:12px;font-size:14px}
+#content#content#content .sg-box:not(:focus-within):has(textarea:placeholder-shown):has(input:placeholder-shown) input{display:none}
+@media(max-width:700px){#content#content#content .sg-box{margin-bottom:calc(var(--gap) + 18px)}#content#content#content .sg-box :is(textarea,input){font-size:16px}#content#content#content .sg-row button{padding:0 18px}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -8226,7 +8237,7 @@ if(drag&&drag.k==='pinch'&&Object.keys(ptr).length){drag={k:'none'};return}drag=
         </div>
         <!-- end top-header -->
     </div>     
-<form id="sg-box" class="sg-box" aria-labelledby="sg-title" novalidate><h3 id="sg-title">عندك اقتراح؟</h3><p>اكتب اللي عايز تعدّله أو تضيفه في الموقع، وهيوصلني على طول.</p><textarea id="sg-text" rows="3" maxlength="2000" placeholder="اكتب اقتراحك هنا" aria-label="اقتراحك" aria-describedby="sg-say"></textarea><div class="sg-row"><input type="text" id="sg-who" maxlength="100" placeholder="اسمك أو موبايلك (اختياري)" aria-label="اسمك أو موبايلك، اختياري"><button type="submit" id="sg-send">ابعت</button></div><p id="sg-say" class="sg-say" role="status"></p></form>
+<form id="sg-box" class="sg-box" aria-labelledby="sg-title" novalidate><h3 id="sg-title">عندك اقتراح؟</h3><textarea id="sg-text" rows="3" maxlength="2000" placeholder="اكتب اللي عايز تعدّله أو تضيفه" aria-label="اقتراحك" aria-describedby="sg-say"></textarea><div class="sg-row"><input type="text" id="sg-who" maxlength="100" placeholder="اسمك أو موبايلك (اختياري)" aria-label="اسمك أو موبايلك، اختياري"><button type="submit" id="sg-send">ابعت</button></div><p id="sg-say" class="sg-say" role="status"></p></form>
 <script>
 (function(){
   var TO='https://docs.google.com/forms/d/e/1FAIpQLSfkepILPnEErAEqFcXp7imU0qJUe2jRpbPtDT-eFdCSNQ3d2w/formResponse';
