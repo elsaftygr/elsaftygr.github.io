@@ -2699,6 +2699,22 @@ body.has-theme.light-mode #content#content .tp-tool :is(.tp-hint,.tool-head p){c
 body.has-theme,body.has-theme #content#content{transition:none}
 body.order-view>*:not(#or-client){display:none!important}body.order-view{overflow:auto!important}
 #oc-note{position:fixed;z-index:60;right:14px;bottom:14px;box-sizing:border-box;display:flex;align-items:center;gap:10px;max-width:min(440px,calc(100vw - 28px));padding:9px 14px;border:1px solid #ffffff2e;border-radius:16px;background:#1b1617;color:#f6f1ee;font:14px/1.6 var(--ui);direction:rtl;box-shadow:0 8px 26px #0008}#oc-note button{border:0;border-radius:11px;color:#fff;font:600 13px/1 var(--ui);cursor:pointer}#oc-note .oc-see{flex:none;padding:11px 13px;background:#b00013}#oc-note .oc-x{flex:none;width:36px;height:36px;background:#ffffff1f;font-size:18px}@media(max-width:700px){#oc-note{bottom:66px}}
+#prayer-radio-panel#prayer-radio-panel .rs-box{margin:10px 0 0;padding:10px 4px 0;border-top:1px solid #ffffff1f;text-align:right}
+#prayer-radio-panel .rs-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;font:700 13px/1.5 var(--ui);cursor:pointer}
+#prayer-radio-panel .rs-sw input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:26px;margin:0;border-radius:13px;background:#ffffff33;cursor:pointer;transition:background .15s}
+#prayer-radio-panel .rs-sw input:before{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .15s}
+#prayer-radio-panel .rs-sw input:checked{background:#b00013}#prayer-radio-panel .rs-sw input:checked:before{right:21px}
+#prayer-radio-panel .rs-sw input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#prayer-radio-panel#prayer-radio-panel .rs-box .gov-row{margin:4px 0 0}
+#prayer-radio-panel #rs-info{margin:7px 0 0;font:11.5px/1.7 var(--ui);opacity:.85}
+#prayer-radio-panel [hidden]{display:none!important}
+body.light-mode #prayer-radio-panel#prayer-radio-panel .rs-box{border-color:#0000001f}body.light-mode #prayer-radio-panel .rs-sw input:not(:checked){background:#00000040}
+#rs-card{position:fixed;z-index:100001;left:50%;top:60px;box-sizing:border-box;width:min(350px,calc(100vw - 28px));padding:18px;transform:translateX(-50%);border:1px solid #ffffff2e;border-radius:20px;background:#1b1617;color:#f6f1ee;font:14px/1.7 var(--ui);direction:rtl;text-align:center;box-shadow:0 14px 44px #000a}
+#rs-card b{display:block;font-size:21px;line-height:1.5}#rs-card p{margin:2px 0 14px;opacity:.85}#rs-card div{display:flex;gap:8px}
+#rs-card button{flex:1;min-height:44px;border:0;border-radius:12px;color:#fff;background:#ffffff1f;font:700 14px var(--ui);cursor:pointer}#rs-card .rs-ok{background:#b00013}
+body.light-mode #rs-card{border-color:#00000018;background:#fff;color:#171717;box-shadow:0 14px 44px #0004}body.light-mode #rs-card .rs-late{color:#171717;background:#0000000f}
+#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try{border:1px solid #ede6df40;background:#ede6df1a;box-shadow:none;color:var(--shirt)!important}#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try:hover{background:#d3142a4d}
+body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try{border-color:#9a001259;background:#fbe6e8;color:var(--red-d)!important}body.light-mode #prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #rs-try:hover{background:#f6d0d4}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -2717,6 +2733,7 @@ body.order-view>*:not(#or-client){display:none!important}body.order-view{overflo
   <div id="prayer-times" class="pr-times"><div class="pr-time">جارٍ تحميل مواقيت الصلاة...</div></div>
   <button class="alert-button" id="sound-test" type="button">جرّب صوت التنبيه</button>
   <div id="prayer-radio-status" role="status">التنبيه الصوتي يعمل تلقائيًا قبل الصلاة بربع ساعة ما دامت الصفحة مفتوحة.</div>
+  <div class="rs-box"><label class="rs-sw" for="rs-on">فكّرني أقوم أفرد ضهري<input id="rs-on" type="checkbox" role="switch"></label><div id="rs-more" hidden><div class="gov-row"><label for="rs-every">كل قد إيه</label><select id="rs-every"><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="40" selected>40 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option></select></div><button class="alert-button" id="rs-try" type="button">جرّب التنبيه</button><div id="rs-info" role="status"></div></div></div>
   </div>
 </section>
 <iframe id="prayer-soundcloud-widget" title="مشغل تنبيهات الصلاة" aria-hidden="true" tabindex="-1" allow="autoplay" width="1" height="1" data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fm_gowaida%2Ffajr-time&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;visual=false" style="position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0"></iframe>
@@ -4793,7 +4810,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
     'els-money':function(v){return rows(v,isJob)},'els-quote':isQuote,
     'els-lead':function(v){return LEADS.indexOf(v)>=0},
     /* No longer used, but older backup files still contain it */
-    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-space':function(v){return window.elsSpace?window.elsSpace.valid(v):isObject(v)},'els-preview':function(v){return window.elsPreview?window.elsPreview.valid(v):isObject(v)},'els-ready':function(v){return window.elsReady?window.elsReady.valid(v):isObject(v)},'els-pricing':function(v){return window.elsPricing?window.elsPricing.valid(v):isObject(v)},'els-costs':function(v){return window.elsCosts?window.elsCosts.valid(v):Array.isArray(v)},'els-lists':isObject,'els-match':function(v){return window.elsMatch?window.elsMatch.valid(v):isObject(v)},'els-theme':function(v){return v===''||THEMES.some(function(t){return t[0]===v})},'els-sheet':function(v){return window.elsSheet?window.elsSheet.valid(v):isObject(v)},'els-order':function(v){return window.elsOrder?window.elsOrder.valid(v):isObject(v)},'els-occ':function(v){return window.elsOcc?window.elsOcc.valid(v):isObject(v)},'els-tasbih':isObject,'els-studio':function(v){return window.elsStudio?window.elsStudio.valid(v):isObject(v)}
+    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-space':function(v){return window.elsSpace?window.elsSpace.valid(v):isObject(v)},'els-preview':function(v){return window.elsPreview?window.elsPreview.valid(v):isObject(v)},'els-ready':function(v){return window.elsReady?window.elsReady.valid(v):isObject(v)},'els-pricing':function(v){return window.elsPricing?window.elsPricing.valid(v):isObject(v)},'els-costs':function(v){return window.elsCosts?window.elsCosts.valid(v):Array.isArray(v)},'els-lists':isObject,'els-match':function(v){return window.elsMatch?window.elsMatch.valid(v):isObject(v)},'els-theme':function(v){return v===''||THEMES.some(function(t){return t[0]===v})},'els-sheet':function(v){return window.elsSheet?window.elsSheet.valid(v):isObject(v)},'els-order':function(v){return window.elsOrder?window.elsOrder.valid(v):isObject(v)},'els-occ':function(v){return window.elsOcc?window.elsOcc.valid(v):isObject(v)},'els-rest':function(v){return window.elsRest?window.elsRest.valid(v):isObject(v)},'els-tasbih':isObject,'els-studio':function(v){return window.elsStudio?window.elsStudio.valid(v):isObject(v)}
   },PLAIN=['els-gov','elsayed-light-mode'];
   function valid(key,raw){if(!isText(raw))return false;if(PLAIN.indexOf(key)>=0)return raw.length<60;if(!CHECKS.hasOwnProperty(key))return false;try{return CHECKS[key](JSON.parse(raw))}catch(e){return false}}
   function drawBackup(){var t=load('els-backup-at',0),d=new Date(t);el('bk-msg').textContent=t?'آخر نسخة حفظتها: '+longDate(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())):'لسه ما حفظتش نسخة. لو بيانات المتصفح اتمسحت، شغلك هنا هيضيع.'}
@@ -6590,6 +6607,62 @@ render();
     window.elsOcc={draw:draw,valid:function(v){return !!clean(v)}};draw();
   })();
   theme();
+})();
+</script>
+
+<script>
+/* Reminder to get up and stretch, kept in the prayer times panel */
+(function(){
+  var KEY='els-rest',STEPS=[20,30,40,60,90],el=function(i){return document.getElementById(i)},on=el('rs-on'),every=el('rs-every'),info=el('rs-info'),ctx=null,card=null,st;
+  function valid(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.on==='boolean'&&STEPS.indexOf(v.min)>=0&&typeof v.at==='number'&&isFinite(v.at)}
+  function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(valid(v))return v}catch(e){}return st&&st.on&&!canSave?st:{on:false,min:40,at:0}}
+  var canSave=true;
+  function put(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){canSave=false}draw()}
+  function later(min){st.at=Date.now()+min*6e4;put()}
+  function clock(t){var d=new Date(t),h=d.getHours();return(h%12||12)+':'+('0'+d.getMinutes()).slice(-2)+(h>=12?' م':' ص')}
+  function draw(){on.checked=st.on;every.value=String(st.min);el('rs-more').hidden=!st.on;info.textContent=st.on?'التنبيه الجاي الساعة '+clock(st.at)+'. سيب الصفحة مفتوحة.':''}
+  function wake(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')return ctx.resume()}catch(e){}return null}
+  function chime(){
+    var now=ctx.currentTime+.03;
+    [[0,523.25],[.28,659.25],[.56,783.99],[1.5,523.25],[1.78,659.25],[2.06,783.99]].forEach(function(n){
+      var o=ctx.createOscillator(),g=ctx.createGain(),t=now+n[0];o.type='triangle';o.frequency.value=n[1];
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.85);
+      o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.9)});
+  }
+  function sound(){
+    var asked=Date.now(),p=wake();if(!ctx)return;
+    if(ctx.state==='running')chime();else if(p&&p.then)p.then(function(){if(Date.now()-asked<3000)chime()},function(){});
+    try{var v=speechSynthesis.getVoices().filter(function(x){return/^ar/i.test(x.lang)})[0];if(v)setTimeout(function(){var m=new SpeechSynthesisUtterance('قوم افرد ضهرك');m.voice=v;m.lang=v.lang;m.rate=.9;speechSynthesis.speak(m)},3100)}catch(e){}
+  }
+  function close(){if(card){card.remove();card=null}}
+  function show(test){
+    close();card=document.createElement('div');card.id='rs-card';card.setAttribute('role','alert');
+    var b=document.createElement('b'),p=document.createElement('p'),r=document.createElement('div');b.textContent='قوم افرد ضهرك';p.textContent=test?'كده التنبيه هيظهرلك.':'اتمشى دقيقتين واشرب شوية مية.';
+    function add(t,c,f){var x=document.createElement('button');x.type='button';x.className=c;x.textContent=t;x.onclick=function(){close();if(f)f()};r.appendChild(x)}
+    if(test)add('تمام','rs-ok');else{add('قمت','rs-ok',function(){st=read();if(st.on)later(st.min)});add('بعد 5 دقايق','rs-late',function(){st=read();if(st.on)later(5)})}
+    card.appendChild(b);card.appendChild(p);card.appendChild(r);document.body.appendChild(card);sound();
+  }
+  function notify(){try{if('Notification'in window&&Notification.permission==='granted'){var n=new Notification('قوم افرد ضهرك',{body:'اتمشى دقيقتين واشرب شوية مية.',tag:KEY,renotify:true});n.onclick=function(){window.focus();n.close()}}}catch(e){}}
+  function fire(){
+    st=read();if(!st.on||Date.now()<st.at)return false;
+    /* The page was closed or the device slept: start a fresh round instead of a late alert */
+    var missed=Date.now()-st.at>18e4;later(st.min);if(missed)return false;
+    show();notify();return true;
+  }
+  function tick(){
+    if(document.body.classList.contains('order-view')||!st.on||Date.now()<st.at)return;
+    if(!navigator.locks){fire();return}
+    /* With several tabs open only one of them alerts */
+    navigator.locks.request(KEY,{ifAvailable:true},function(l){if(l&&fire())return new Promise(function(r){setTimeout(r,1500)})}).catch(function(){fire()});
+  }
+  on.onchange=function(){st=read();st.on=on.checked;if(st.on){wake();try{if('Notification'in window&&Notification.permission==='default'){var q=Notification.requestPermission();if(q&&q.catch)q.catch(function(){})}}catch(e){}later(st.min)}else{close();put()}};
+  every.onchange=function(){st=read();st.min=+every.value;later(st.min)};
+  el('rs-try').onclick=function(){show(true)};
+  /* Browsers allow sound only after the first press on the page */
+  ['pointerdown','keydown'].forEach(function(n){document.addEventListener(n,function f(){document.removeEventListener(n,f,true);if(st.on)wake()},true)});
+  addEventListener('storage',function(e){if(e.key===KEY||e.key===null){st=read();draw()}});
+  document.addEventListener('visibilitychange',tick);
+  st=read();window.elsRest={valid:valid,tick:tick};tick();draw();setInterval(tick,5000);
 })();
 </script>
 
