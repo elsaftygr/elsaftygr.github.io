@@ -2684,7 +2684,6 @@ body #content#content .sort-col dl.sortsite.sec dt a,body.light-mode #content#co
 body #content#content .sort-col dl.sortsite.sec dt a{font-weight:700;text-shadow:none!important}
 body.light-mode #content#content .sort-col dl.sortsite.sec dt{background:linear-gradient(#7d2a37,#6a202c)!important}
 #content#content #ts-list .ts-art{font:400 22px/1.7 Amiri,"Traditional Arabic",Tahoma,serif!important}#content#content #wd-zekr{margin-top:7px}
-#content #mt-home{direction:rtl;margin:0 0 var(--gap,20px)}#content #mt-home[hidden],body:is(.tools-view,.studio-view) #mt-home{display:none!important}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -3433,13 +3432,11 @@ figure{display:grid;justify-items:center;margin:0;font-size:13px}figure span{col
 .wide{width:100%;min-height:46px}.empty{padding:22px 8px 4px;text-align:center;font-size:14px}#list>.empty+.btn{justify-self:center}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{padding:4px 4px 8px;color:var(--dim);font-size:12px;font-weight:400}td{height:46px;padding:4px;border-top:1px solid var(--line);text-align:center}th:nth-child(2){text-align:right}.who{display:flex;align-items:center;gap:9px;text-align:right}.who b{font-weight:600;min-width:0;overflow-wrap:anywhere}.pts{font-weight:700;font-size:16px}.mine td{background:#b0001326}
 .foot{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between}.foot a{color:inherit}
-.home{display:block;text-decoration:none;color:var(--ink)}.home .big{border-radius:var(--rad,24px);transition:border-color .2s}.home:hover .big{border-color:#ffffff4d}.home .face{padding:12px 14px 14px}.home .team img{width:46px;height:46px}.home .team{gap:4px}.home .team b{font-size:15px}.home .sc b{font-size:34px}.home .sc .at{font-size:22px}.home .min{font-size:14px}
 @media(max-width:520px){.seg button{padding:5px 11px}.face{padding:16px 8px}.team img{width:52px;height:52px}.team b{font-size:15px}.mid{min-width:98px}.sc b{font-size:36px}.head,.goals ul{padding-right:13px;padding-left:13px}.stats>div{padding:10px 9px}.game{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:4px;padding:8px 9px}.t{gap:6px}.t b{font-size:13px}.t img{width:25px;height:25px}.card.comp{padding:6px 0 0}}
 </style><div class="app"><div class="bar"><div id="tabs" class="seg" role="group" aria-label="العرض"></div><div id="days" class="seg" role="group" aria-label="اليوم"></div><div id="leagues" class="seg" role="group" aria-label="الدوري"></div></div>
 <div id="big" class="card big" hidden></div><div id="list"></div>
-<div class="foot"><label class="check"><input id="show" type="checkbox"> اظهر أهم ماتش في الرئيسية</label><p class="tip">النتايج من <a href="https://www.365scores.com/ar" target="_blank" rel="noopener">365Scores</a></p></div></div></template></div>
+<div class="foot"><p class="tip">النتايج من <a href="https://www.365scores.com/ar" target="_blank" rel="noopener">365Scores</a></p></div></div></template></div>
 </section>
-<div id="mt-home" hidden></div>
 <section id="tool-wird" class="tp-tool"><h2>الورد والتسبيح</h2><p class="tp-hint">آية وذكر كل يوم. اختار الذكر، ودوس على السبحة عشان تسبّح.</p>
   <div class="wd-grid">
     <div class="els-card wd-verse"><p id="wd-aya"></p><p id="wd-ref"></p>
@@ -5976,20 +5973,20 @@ render();
 </script>
 
 <script>
-/* Football: today's games, live scores and league tables. The data comes from the public pages of 365Scores; without it the tool says so and the home card stays hidden */
+/* Football: today's games, live scores and league tables. The data comes from the public pages of 365Scores; without it the tool says so */
 (function(){
-  var host=document.getElementById('mt-app'),home=document.getElementById('mt-home');if(!host||!home||!host.attachShadow)return;
-  var css=host.querySelector('style'),root=host.attachShadow({mode:'open'});root.appendChild(host.querySelector('template').content);css=root.querySelector('style');
-  var app=root.querySelector('.app'),hr=home.attachShadow({mode:'open'}),hbox=document.createElement('a');hr.appendChild(css.cloneNode(true));hbox.className='app home';hbox.href='#tools-match';hr.appendChild(hbox);
+  var host=document.getElementById('mt-app'),root;if(!host||!host.attachShadow)return;
+  root=host.attachShadow({mode:'open'});root.appendChild(host.querySelector('template').content);
+  var app=root.querySelector('.app');
   var API='https://webws.365scores.com/web/',BIG=[8200,8201],MAIN=[552,553,5595,7808,624,572,573,7,11,17,25,35,649];
   var TABLES=[[552,'المصري'],[7,'الإنجليزي'],[11,'الإسباني'],[17,'الإيطالي'],[25,'الألماني'],[35,'الفرنسي'],[649,'السعودي'],[572,'أبطال أوروبا']];
-  var games=[],comps={},day=0,tab='games',all=false,picked=0,details={},tables={},last=0,busy=false,failed=false,set={home:true,l:552};
+  var games=[],comps={},day=0,tab='games',all=false,picked=0,details={},tables={},last=0,busy=false,failed=false,set={l:552};
   function el(id){return root.getElementById(id)}
   function make(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
   function button(t,c,fn){var b=make('button',c,t);b.type='button';b.onclick=fn;return b}
-  function valid(v){return!!v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.home==='boolean'&&TABLES.some(function(t){return t[0]===v.l})}
+  function valid(v){return!!v&&typeof v==='object'&&!Array.isArray(v)&&TABLES.some(function(t){return t[0]===v.l})}
   window.elsMatch={valid:valid};
-  try{var old=JSON.parse(localStorage.getItem('els-match'));if(valid(old))set={home:old.home,l:old.l}}catch(e){}
+  try{var old=JSON.parse(localStorage.getItem('els-match'));if(valid(old))set={l:old.l}}catch(e){}
   function keep(){try{localStorage.setItem('els-match',JSON.stringify(set))}catch(e){}}
   function shift(n){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
   function key(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
@@ -6054,7 +6051,7 @@ render();
   function note(box,t,again){var p=make('p','tip empty',t);box.appendChild(p);if(again)box.appendChild(button('جرّب تاني','btn',again))}
   function draw(){
     [].forEach.call(el('tabs').children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===tab))});[].forEach.call(el('days').children,function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-v')===day))});[].forEach.call(el('leagues').children,function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-v')===set.l))});
-    el('days').hidden=tab!=='games';el('leagues').hidden=tab!=='table';el('show').checked=set.home;var box=el('list');box.textContent='';
+    el('days').hidden=tab!=='games';el('leagues').hidden=tab!=='table';var box=el('list');box.textContent='';
     if(tab==='table'){big(null);drawTable(box);return}
     var l=ofDay(day),now=l.filter(function(g){return g.id===picked})[0]||best(l);picked=now?now.id:0;big(now);if(now)more(now);
     if(!last&&!l.length){if(failed)note(box,'النتايج مش راضية تحمّل. اتأكد من النت.',load);else note(box,'بنجيب الماتشات…');return}
@@ -6077,28 +6074,20 @@ render();
     var t=tables[id]=tables[id]||{};t.wait=true;t.at=Date.now();
     get('standings/','competitions='+id).then(function(v){var s=(v.standings||[])[0],r=s&&Array.isArray(s.rows)?s.rows:[];if(!r.length)throw new Error('empty');t.rows=r.map(function(x){return{id:+x.competitor.id||0,n:String(x.competitor.name||''),p:+x.position||0,g:+x.gamePlayed||0,d:Math.round(+x.ratio||0),s:Math.round(+x.points||0)}}).sort(function(a,b){return a.p-b.p});t.bad=false}).catch(function(){t.bad=true;if(t.rows)t.at=0}).then(function(){t.wait=false;if(tab==='table'&&set.l===id){if(t.bad&&t.rows)t.at=Date.now();draw()}});
   }
-  /* The home page card: only a game people follow, never an empty box */
-  function drawHome(){
-    var g=set.home?best(ofDay(0).filter(function(x){return rank(x)>=100&&MAIN.indexOf(x.c)>=0||BIG.indexOf(x.h.id)>=0||BIG.indexOf(x.a.id)>=0})):null;home.hidden=!g;if(!g)return;
-    var c=make('div','card big');c.appendChild(head(g));c.appendChild(face(g));hbox.textContent='';hbox.appendChild(c);hbox.setAttribute('aria-label',g.h.n+' و'+g.a.n+'، افتح المباريات');
-  }
   function onTool(){return location.hash==='#tools-match'}
-  function onHome(){return!/^#(tools|studio)/.test(location.hash)}
   function load(){
     if(busy)return;busy=true;
-    get('games/allscores/','sports=1&showOdds=false&onlyMajorGames=true&startDate='+encodeURIComponent(slash(shift(-1)))+'&endDate='+encodeURIComponent(slash(shift(1)))).then(function(v){games=read(v);last=Date.now();failed=false},function(){failed=true;last=last||0}).then(function(){busy=false;tried=Date.now();if(tab==='games')draw();drawHome()});
+    get('games/allscores/','sports=1&showOdds=false&onlyMajorGames=true&startDate='+encodeURIComponent(slash(shift(-1)))+'&endDate='+encodeURIComponent(slash(shift(1)))).then(function(v){games=read(v);last=Date.now();failed=false},function(){failed=true;last=last||0}).then(function(){busy=false;tried=Date.now();if(tab==='games')draw()});
   }
   var tried=0;
   function tick(){
-    if(document.hidden||!(onTool()||onHome()&&set.home))return;var t=Date.now();
+    if(document.hidden||!onTool())return;var t=Date.now();
     if(t-tried>(games.some(live)?45000:failed?60000:240000))load();
   }
   function seg(box,o,fn){o.forEach(function(k){var b=button(k[1],'',function(){fn(k[0])});b.setAttribute('data-v',k[0]);el(box).appendChild(b)})}
   seg('tabs',[['games','المباريات'],['table','الترتيب']],function(k){tab=k;draw()});seg('days',[[-1,'امبارح'],[0,'النهارده'],[1,'بكرة']],function(k){day=k;picked=0;draw()});seg('leagues',TABLES,function(k){set.l=k;keep();draw()});
-  el('show').onchange=function(){set.home=this.checked;keep();drawHome()};
-  function theme(){var l=document.body.classList.contains('light-mode');app.classList.toggle('light',l);hbox.classList.toggle('light',l)}
+  function theme(){app.classList.toggle('light',document.body.classList.contains('light-mode'))}
   new MutationObserver(theme).observe(document.body,{attributes:true,attributeFilter:['class']});theme();
-  var after=document.querySelector('.ramadan-countdown');if(after)after.parentNode.insertBefore(home,after);
   addEventListener('hashchange',function(){if(onTool()&&last)draw();tick()});document.addEventListener('visibilitychange',tick);setInterval(tick,15000);draw();tick();
 })();
 </script>
