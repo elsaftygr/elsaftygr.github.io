@@ -3072,7 +3072,7 @@ ul{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}li{display:flex
 .two{display:grid;grid-template-columns:minmax(0,1.700fr) minmax(0,1fr);gap:10px}.fld{display:block;min-width:0}.box{display:flex;align-items:center;direction:ltr;border:1px solid var(--line);border-radius:12px;background:var(--in)}.box:focus-within{border-color:#5aa9ff}.box input{flex:1;width:100%;min-width:0;padding:10px 12px;border:0;outline:0;background:none;font-size:20px;font-weight:600}.box input::placeholder{color:var(--dim);opacity:.5;font-weight:400}.box i{padding-right:12px;color:var(--dim);font-style:normal;font-size:13px}
 .op .seg button{flex:1;min-width:52px;min-height:42px;padding:5px 6px;font-size:14px}
 .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.out div{padding:10px 14px;border-radius:14px;background:var(--in)}.out dt{color:var(--dim);font-size:12.500px}.out dd{margin:0;font-size:13px}.out b{font-size:20px;font-variant-numeric:tabular-nums}.out .a b{color:#2fc27a}.light .out .a b{color:#0b7a3a}.out .f{grid-column:1/-1;padding:12px 16px;background:#b00013;color:#fff}.out .f dt{color:#ffe3e3;font-size:13px}.out .f b{font-size:30px;line-height:1.300}.out dd{overflow-wrap:anywhere}
-.note{margin:0;color:#ffb547;font-size:13px}.light .note{color:#8a5200}#add{display:block;width:100%;min-height:48px;margin-top:14px;border-style:dashed;font-size:14px}
+.how{display:grid;gap:5px;color:var(--dim);font-size:12px;line-height:1.600}.how p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0}.how bdi{font-variant-numeric:tabular-nums;color:var(--ink)}.note{margin:0;color:#ffb547;font-size:13px}.light .note{color:#8a5200}#add{display:block;width:100%;min-height:48px;margin-top:14px;border-style:dashed;font-size:14px}
 @media(max-width:420px){.op .row .btn{flex:1 1 40%}.op .row .btn.main{flex-basis:100%}}
 </style><div class="app"><div id="ops"></div><button id="add" class="btn" type="button">+ تسعيرة جديدة</button></div></template></div>
 </section>
@@ -5693,6 +5693,8 @@ render();
     var c=field('السعر الأصلي من المطبعة',o.c,'EGP','4,750',20),p=field('نسبة الإضافة',o.p,'%','20',10),two=make('div','two');two.appendChild(c);two.appendChild(p);d.appendChild(two);
     var chips=make('div','seg');chips.setAttribute('role','group');chips.setAttribute('aria-label','نسب سريعة');QUICK.forEach(function(q){var b=make('button','',q+'%');b.type='button';b.onclick=function(){o.p=p.n.value=String(q);keep();work(true)};chips.appendChild(b)});d.appendChild(chips);
     var out=make('dl','out'),vals={};out.setAttribute('aria-live','polite');[['c','السعر الأصلي'],['a','قيمة الإضافة (ربحك)'],['f','السعر النهائي للعميل']].forEach(function(r){var g=make('div',r[0]);g.appendChild(make('dt','',r[1]));vals[r[0]]=g.appendChild(make('dd'));out.appendChild(g)});d.appendChild(out);
+    /* The same sum in words and in this card's numbers, for working it out by hand */
+    var how=make('div','how'),sums=[];[['قيمة الإضافة = السعر الأصلي × النسبة ÷ 100'],['سعر العميل = السعر الأصلي + قيمة الإضافة']].forEach(function(r){var g=make('p');g.appendChild(make('span','',r[0]));var b=make('bdi');b.dir='ltr';sums.push(g.appendChild(b));how.appendChild(g)});d.appendChild(how);
     var note=make('p','note');note.setAttribute('role','status');d.appendChild(note);
     var row=make('div','row');function act(text,cls,fn){var b=make('button','btn'+cls,text);b.type='button';b.onclick=fn;row.appendChild(b);return b}
     var toClient=act('نسخ سعر العميل',' main',function(){var s=sum(o);if(s)copy((o.n.trim()?o.n.trim()+'\n':'')+'السعر: '+show(s.f)+' جنيه','سعر العميل اتنسخ، من غير سعر المطبعة.')});
@@ -5701,6 +5703,7 @@ render();
     function work(told){
       var s=sum(o),v=read(o.p,1000),bad=told&&o.c.trim()&&!read(o.c,1e9)?'اكتب السعر بالأرقام، زي 4750 أو 4,750.':told&&o.p.trim()&&v===null?'اكتب النسبة رقم من 0 لـ 1000، زي 20 أو 12.5.':'';
       ['c','a','f'].forEach(function(k){vals[k].textContent='';if(s){vals[k].appendChild(make('b','',show(s[k])));vals[k].appendChild(document.createTextNode(' جنيه'))}else vals[k].textContent='—'});
+      sums[0].textContent=s?show(s.c)+' × '+percent(s.p)+' ÷ 100 = '+show(s.a):'';sums[1].textContent=s?show(s.c)+' + '+show(s.a)+' = '+show(s.f):'';
       [].forEach.call(chips.children,function(b,j){b.setAttribute('aria-pressed',String(v===QUICK[j]*100))});note.textContent=bad;note.hidden=!bad;toClient.disabled=full.disabled=!s;
     }
     c.n.oninput=function(){o.c=c.n.value;keep();work()};p.n.oninput=function(){o.p=p.n.value;keep();work()};
