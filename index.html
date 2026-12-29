@@ -2658,6 +2658,25 @@ body.light-mode #content .sz-box i:is(.paper,.cut>i){background:linear-gradient(
 @media(max-width:1099px){#content#content .page-foot{padding-left:58px}}
 /* The accounts book replaces the older accounts screen */
 #content #tool-money>.tp-grid,#content #tool-money>.els-card{display:none!important}
+/* Editing the site lists */
+#content#content #ls-open{margin-right:8px}#content#content #ls-open[aria-pressed=true]{background:#b00013!important;border-color:#b00013!important;color:#fff!important}
+#content#content .ls-tip{margin:8px 0 0;text-align:right!important;font-size:13px;opacity:.8}#content .sec-bar [hidden],#content#content .ls-err[hidden]{display:none!important}
+body.ls-on #content#content .sort-col dl.sortsite.sec{transform:none!important}
+#content#content dd.ls-item{display:flex!important;align-items:center;gap:2px;height:auto!important;padding-left:6px!important}
+body #content#content .sort-col dl.sortsite.sec dd.ls-item a{box-sizing:border-box;flex:1;min-width:0;width:auto;margin:0;height:auto!important;min-height:40px;padding:9px 8px!important;line-height:20px!important;white-space:normal!important;overflow-wrap:anywhere;transform:none!important}
+#content#content .ls-x{flex:none;width:36px;height:36px;border:0;border-radius:11px;background:#ffffff14;font:20px/1 var(--ui);cursor:pointer;touch-action:manipulation}#content#content .ls-x:is(:hover,:focus-visible){background:#b00013;color:#fff!important}
+body.light-mode #content#content .ls-x:not(:hover,:focus-visible){background:#0000000f}
+#content#content :is(dd.ls-form,dd.ls-end){display:block!important;height:auto!important;padding:8px 10px!important;overflow:visible}
+#content#content .ls-form form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;direction:rtl;text-align:right}
+#content#content .ls-form input:not([type=checkbox]){box-sizing:border-box;width:100%;min-height:42px;padding:8px 11px;border:1px solid #ffffff33;border-radius:11px;background:#0a0a0a!important;font:16px/1.4 var(--ui)}#content#content .ls-form input[dir=ltr]{text-align:left}
+body.light-mode #content#content .ls-form input:not([type=checkbox]){border-color:#00000033;background:#f4f3f2!important}#content#content .ls-form input:focus-visible{outline:2px solid #5aa9ff;outline-offset:1px}
+#content#content .ls-form label{display:flex;align-items:center;gap:8px;min-height:36px;font:13px/1.5 var(--ui)}#content#content .ls-form label input{width:18px;height:18px;margin:0;accent-color:#b00013}
+#content#content .ls-row{display:flex;gap:8px}#content#content .ls-row .els-btn{flex:1;min-width:0;min-height:42px;margin:0;padding:6px 8px}#content#content .ls-save{background:#b00013!important;border-color:#b00013!important;color:#fff!important}
+#content#content .ls-err{margin:0;color:#ffb547!important;font:13px/1.6 var(--ui)}body.light-mode #content#content .ls-err{color:#8a5200!important}
+#content#content .ls-add{box-sizing:border-box;width:100%;min-height:42px;margin:0;padding:6px 8px;border-style:dashed!important}
+#content#content .ls-back{display:block;width:100%;min-height:38px;margin-top:4px;border:0;background:none;font:13px/1.5 var(--ui);text-decoration:underline;opacity:.8;cursor:pointer}
+@media(max-width:600px){#content#content dd.ls-item .sec-tag{display:none!important}body #content#content .sort-col dl.sortsite.sec dd.ls-item a{padding:9px 3px!important;font-size:13px!important}}
+@media(max-width:400px){#content#content .sec-bar>.els-btn{padding-right:12px;padding-left:12px;font-size:13px}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -3743,6 +3762,90 @@ figure{display:grid;justify-items:center;margin:0;font-size:13px}figure span{col
     bar.appendChild(open);bar.appendChild(panel);wrap.parentNode.insertBefore(bar,wrap);place();
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){show(false);open.focus()}});
   }
+  /* Adding, changing and removing sites in the lists. The original links stay in the page, only the changes are saved in els-lists:
+     per list x = removed originals, e = changed originals, a = added sites */
+  function listEditor(KINDS){
+    var bar=document.querySelector('.sec-bar'),openPick=el('sec-open');if(!bar||!openPick)return;
+    var on=false,form=null,saved={};
+    var secs=KINDS.map(function(k){
+      var a=document.querySelector('.sort-col dl.sec a[href*="'+k[0]+'"]'),d=a&&a.closest('dl');if(!d)return null;
+      /* Some rows of the original page hold several links, so every link gets a row of its own */
+      var tags=!!d.querySelector('.sec-tag'),seen={},base=[].map.call(d.querySelectorAll('dd a[href]'),function(l){
+        var x=make('dd'),t=l.querySelector('.sec-tag'),key=l.getAttribute('href');while(seen['k'+key])key+=' ';seen['k'+key]=1;
+        x.appendChild(l);return{k:key,el:x,u:l.href,p:!!t&&t.classList.contains('paid'),n:(t?l.textContent.slice(0,-t.textContent.length):l.textContent).trim()};
+      });
+      return{key:k[0],d:d,base:base,tags:tags,name:d.querySelector('dt a').textContent.replace(/ـ+/g,'').trim()};
+    }).filter(Boolean);
+    function site(v){
+      var u=v&&typeof v.u==='string'?parseUrl(v.u):null;if(!u)return null;
+      return{n:typeof v.n==='string'&&v.n.trim()?v.n.trim().slice(0,40):u.hostname.replace(/^www\./,''),u:u.href,p:v.p===true};
+    }
+    /* Takes only what is known and safe */
+    function read(){
+      var v=load('els-lists',null),out={};
+      secs.forEach(function(s){
+        var r=v&&typeof v==='object'?v[s.key]:null,o=out[s.key]={x:[],e:{},a:[]};if(!r||typeof r!=='object')return;
+        s.base.forEach(function(b){if(Array.isArray(r.x)&&r.x.indexOf(b.k)>=0)o.x.push(b.k);var c=r.e&&typeof r.e==='object'&&Object.prototype.hasOwnProperty.call(r.e,b.k)?site(r.e[b.k]):null;if(c)o.e[b.k]=c});
+        if(Array.isArray(r.a))o.a=r.a.map(site).filter(Boolean).slice(0,100);
+      });
+      saved=out;
+    }
+    function keep(){save('els-lists',saved);draw()}
+    function change(fn,text){var old=JSON.stringify(saved);fn();form=null;keep();toast(text,function(){saved=JSON.parse(old);form=null;keep()})}
+    function items(s){
+      var r=saved[s.key],out=[];
+      s.base.forEach(function(b){if(r.x.indexOf(b.k)<0){var c=r.e[b.k];out.push({k:b.k,el:c?null:b.el,n:c?c.n:b.n,u:c?c.u:b.u,p:c?c.p:b.p})}});
+      r.a.forEach(function(c){out.push({add:c,n:c.n,u:c.u,p:c.p})});
+      return s.tags?out.filter(function(i){return!i.p}).concat(out.filter(function(i){return i.p})):out;
+    }
+    function row(s,i){
+      var x=make('dd'),l=make('a','',i.n);l.href=i.u;l.target='_blank';l.rel='noopener';
+      if(s.tags){l.classList.add('sec-row');l.appendChild(make('span','sec-tag'+(i.p?' paid':''),i.p?'مدفوع':'فري'))}
+      x.appendChild(l);return x;
+    }
+    function drop(s,i){change(function(){var r=saved[s.key];if(i.add)r.a.splice(r.a.indexOf(i.add),1);else{r.x.push(i.k);delete r.e[i.k]}},'«'+i.n+'» اتحذف من '+s.name+'.')}
+    function openForm(s,i){form={s:s,i:i};draw();var f=s.d.querySelector('.ls-form input');f.focus()}
+    function closeForm(){var s=form.s;form=null;draw();s.d.querySelector('.ls-add').focus()}
+    function editor(s,i){
+      var x=make('dd','ls-form'),f=make('form'),n=make('input'),u=make('input'),err=make('p','ls-err'),paid=null;f.noValidate=true;err.setAttribute('role','alert');err.hidden=true;
+      n.placeholder='اسم الموقع';n.setAttribute('aria-label','اسم الموقع');n.maxLength=40;n.value=i?i.n:'';
+      u.placeholder='example.com';u.setAttribute('aria-label','رابط الموقع');u.dir='ltr';u.inputMode='url';u.value=i?i.u:'';n.autocomplete=u.autocomplete='off';
+      f.appendChild(n);f.appendChild(u);
+      if(s.tags){var lab=make('label');paid=make('input');paid.type='checkbox';paid.checked=!!i&&i.p;lab.appendChild(paid);lab.appendChild(document.createTextNode('مدفوع'));f.appendChild(lab)}
+      f.appendChild(err);var go=make('button','els-btn ls-save',i?'احفظ':'ضيف');go.type='submit';var r=make('div','ls-row');r.appendChild(go);r.appendChild(button('els-btn','إلغاء','',closeForm));f.appendChild(r);
+      function wrong(t){err.textContent=t;err.hidden=false;u.focus()}
+      f.onsubmit=function(e){
+        e.preventDefault();var c=site({n:n.value,u:u.value,p:!!paid&&paid.checked});if(!c)return wrong('اكتب رابط الموقع، زي example.com');
+        if(items(s).some(function(o){return o.u===c.u&&!(i&&(i.add?o.add===i.add:o.k===i.k))}))return wrong('الموقع ده موجود في القايمة.');
+        change(function(){var q=saved[s.key];if(!i)q.a.push(c);else if(i.add)q.a[q.a.indexOf(i.add)]=c;else q.e[i.k]=c},i?'التعديل اتحفظ.':'«'+c.n+'» اتضاف في '+s.name+'.');
+        s.d.querySelector('.ls-add').focus();
+      };
+      f.onkeydown=function(e){if(e.key==='Escape'){e.stopPropagation();closeForm()}};
+      x.appendChild(f);return x;
+    }
+    function draw(){
+      secs.forEach(function(s){
+        [].forEach.call(s.d.querySelectorAll('dd'),function(x){x.remove()});var r=saved[s.key];
+        items(s).forEach(function(i){
+          var mine=form&&form.s===s&&form.i&&(i.add?form.i.add===i.add:form.i.k===i.k);if(mine){s.d.appendChild(editor(s,i));return}
+          if(!on){s.d.appendChild(i.el||row(s,i));return}
+          var x=row(s,i),l=x.firstChild;x.className='ls-item';l.title='تعديل '+i.n;l.onclick=function(e){e.preventDefault();openForm(s,i)};
+          x.appendChild(button('ls-x','×','حذف '+i.n,function(){drop(s,i)}));s.d.appendChild(x);
+        });
+        if(!on)return;
+        if(form&&form.s===s&&!form.i)s.d.appendChild(editor(s,null));
+        var end=make('dd','ls-end');end.appendChild(button('els-btn ls-add','+ أضف موقع','أضف موقع في '+s.name,function(){openForm(s,null)}));
+        if(r.x.length||r.a.length||Object.keys(r.e).length)end.appendChild(button('ls-back','رجّع القايمة الأصلية','',function(){change(function(){saved[s.key]={x:[],e:{},a:[]}},s.name+' رجعت زي الأول.')}));
+        s.d.appendChild(end);
+      });
+    }
+    var tip=make('p','ls-tip','دوس على اسم الموقع عشان تعدّله، وعلى × عشان تحذفه.'),b=button('els-btn','✏️ عدّل المواقع','',function(){
+      on=!on;form=null;b.textContent=on?'✓ تم':'✏️ عدّل المواقع';b.setAttribute('aria-pressed',on);tip.hidden=!on;document.body.classList.toggle('ls-on',on);draw();
+    });
+    b.id='ls-open';b.setAttribute('aria-pressed','false');tip.hidden=true;openPick.insertAdjacentElement('afterend',b);b.insertAdjacentElement('afterend',tip);
+    addEventListener('storage',function(e){if(e.key==='els-lists'||e.key===null){form=null;read();draw()}});
+    read();draw();
+  }
   function dressLists(){
     var KINDS=[['unsplash.com','#1d6fb8','📷'],['filecr.com','#a85508','💾'],['velosofy.com','#6d3fc0','🎬'],['masrawy.com','#b3261e','📰'],['persiangfx.com','#4455c7','🧩'],['filgoal.com','#1d7a3a','⚽'],['mockupworld.co','#7a4a2b','📦'],['yanfaa.com','#8a6100','🎓'],['colorhunt.co','#b5276b','🎨'],['UC_aEa8K','#0b7285','🎧']];
     var PAID=['persiangfx.com','pikbest.com','template.net'];
@@ -3751,7 +3854,7 @@ figure{display:grid;justify-items:center;margin:0;font-size:13px}figure span{col
       d.classList.add('sec');d.style.setProperty('--c',k[1]);
       var i=make('span','sec-icon');i.appendChild(shiny(k[0]));i.setAttribute('aria-hidden','true');var h=d.querySelector('dt a');h.textContent=h.textContent.replace(/[>\u00a0]/g,' ').trim();h.prepend(i);
     });
-    setTimeout(function(){listPicker(KINDS)},0);
+    setTimeout(function(){listPicker(KINDS);listEditor(KINDS)},0);
     var one=document.querySelector('.sort-col a[href*="persiangfx.com"]'),box=one&&one.closest('dl');if(!box||box.querySelector('.sec-tag'))return;
     var links=[].slice.call(box.querySelectorAll('dd a'));
     links.forEach(function(a){a.isPaid=PAID.some(function(p){return a.href.indexOf(p)>0})});
@@ -4349,7 +4452,7 @@ figure{display:grid;justify-items:center;margin:0;font-size:13px}figure span{col
     'els-money':function(v){return rows(v,isJob)},'els-quote':isQuote,
     'els-lead':function(v){return LEADS.indexOf(v)>=0},
     /* No longer used, but older backup files still contain it */
-    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-space':function(v){return window.elsSpace?window.elsSpace.valid(v):isObject(v)},'els-preview':function(v){return window.elsPreview?window.elsPreview.valid(v):isObject(v)},'els-ready':function(v){return window.elsReady?window.elsReady.valid(v):isObject(v)},'els-pricing':function(v){return window.elsPricing?window.elsPricing.valid(v):isObject(v)},'els-costs':function(v){return window.elsCosts?window.elsCosts.valid(v):Array.isArray(v)},'els-tasbih':isObject,'els-studio':function(v){return window.elsStudio?window.elsStudio.valid(v):isObject(v)}
+    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-space':function(v){return window.elsSpace?window.elsSpace.valid(v):isObject(v)},'els-preview':function(v){return window.elsPreview?window.elsPreview.valid(v):isObject(v)},'els-ready':function(v){return window.elsReady?window.elsReady.valid(v):isObject(v)},'els-pricing':function(v){return window.elsPricing?window.elsPricing.valid(v):isObject(v)},'els-costs':function(v){return window.elsCosts?window.elsCosts.valid(v):Array.isArray(v)},'els-lists':isObject,'els-tasbih':isObject,'els-studio':function(v){return window.elsStudio?window.elsStudio.valid(v):isObject(v)}
   },PLAIN=['els-gov','elsayed-light-mode'];
   function valid(key,raw){if(!isText(raw))return false;if(PLAIN.indexOf(key)>=0)return raw.length<60;if(!CHECKS.hasOwnProperty(key))return false;try{return CHECKS[key](JSON.parse(raw))}catch(e){return false}}
   function drawBackup(){var t=load('els-backup-at',0),d=new Date(t);el('bk-msg').textContent=t?'آخر نسخة حفظتها: '+longDate(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())):'لسه ما حفظتش نسخة. لو بيانات المتصفح اتمسحت، شغلك هنا هيضيع.'}
