@@ -2726,6 +2726,10 @@ body.tools-view #content#content#content .sg-box{display:none}
 #content#content#content .sg-row button{grid-column:2;grid-row:2;width:auto;height:42px;padding:0 24px;border-radius:12px;font-size:14px}
 #content#content#content .sg-box:not(:focus-within):has(textarea:placeholder-shown):has(input:placeholder-shown) input{display:none}
 @media(max-width:700px){#content#content#content .sg-box{margin-bottom:calc(var(--gap) + 18px)}#content#content#content .sg-box :is(textarea,input){font-size:16px}#content#content#content .sg-row button{padding:0 18px}}
+#content#content #oc-next{display:flex;align-items:center;justify-content:center;gap:4px 7px;flex-wrap:wrap;box-sizing:border-box;width:fit-content;max-width:100%;margin:calc(var(--gap)*-.35) auto var(--gap);padding:5px 14px;border:1px solid #ffffff2e;border-radius:20px;background:#0000004d;color:#fff!important;font:13px/20px var(--ui);text-decoration:none;direction:rtl}
+#content#content #oc-next[hidden]{display:none}#content#content #oc-next:hover{background:#00000080}#content#content #oc-next b{font-weight:700}
+#content#content #oc-next i{width:7px;height:7px;border-radius:50%;background:#8d837d}#content#content #oc-next.soon i{background:#ee3345}#content#content #oc-next:focus-visible{outline:2px solid #5aa9ff;outline-offset:2px}
+body.light-mode #content#content #oc-next{border-color:#0000001f;background:#ffffffc9;color:#1d1a19!important}body.light-mode #content#content #oc-next:hover{background:#fff}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -2834,7 +2838,7 @@ body.tools-view #content#content#content .sg-box{display:none}
 </script> 
             <br> 
             <br> 
-            <nav id="page-nav" class="tp-nav" aria-label="الصفحات"><a href="#main">الرئيسية</a><a href="#tools">أدوات الشغل</a><a id="studio-link" class="nav-ic" href="#studio" title="إدارة المشاريع والوقت"><i><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.500 6.500A2.500 2.500 0 0 1 5 4h4.200l2.300 2.300H19a2.500 2.500 0 0 1 2.500 2.500V17.500A2.500 2.500 0 0 1 19 20H5a2.500 2.500 0 0 1-2.500-2.500z" fill="#fff"/><path d="M8 13.200l2.700 2.700L16 10.600" fill="none" stroke="#7a0010" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></span></i><b>مشاريعي</b></a><a id="due-bell" class="quiet" href="#tools-dues" aria-label="مواعيد التسليم"><i>🔔</i><span id="due-badge" class="tp-badge" hidden></span><b>المواعيد</b></a><a id="wird-link" href="#tools-wird" title="الورد والتسبيح" aria-label="الورد والتسبيح"><i>📿</i><b>الورد</b></a><a id="bg-open" role="button" tabindex="0" title="خلفية الصفحة" aria-label="خلفية الصفحة" aria-expanded="false" aria-controls="bg-panel"><i>🖼️</i><b>الخلفية</b></a></nav>
+            <nav id="page-nav" class="tp-nav" aria-label="الصفحات"><a href="#main">الرئيسية</a><a href="#tools">أدوات الشغل</a><a id="studio-link" class="nav-ic" href="#studio" title="إدارة المشاريع والوقت"><i><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.500 6.500A2.500 2.500 0 0 1 5 4h4.200l2.300 2.300H19a2.500 2.500 0 0 1 2.500 2.500V17.500A2.500 2.500 0 0 1 19 20H5a2.500 2.500 0 0 1-2.500-2.500z" fill="#fff"/><path d="M8 13.200l2.700 2.700L16 10.600" fill="none" stroke="#7a0010" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></span></i><b>مشاريعي</b></a><a id="due-bell" class="quiet" href="#tools-dues" aria-label="مواعيد التسليم"><i>🔔</i><span id="due-badge" class="tp-badge" hidden></span><b>المواعيد</b></a><a id="wird-link" href="#tools-wird" title="الورد والتسبيح" aria-label="الورد والتسبيح"><i>📿</i><b>الورد</b></a><a id="bg-open" role="button" tabindex="0" title="خلفية الصفحة" aria-label="خلفية الصفحة" aria-expanded="false" aria-controls="bg-panel"><i>🖼️</i><b>الخلفية</b></a></nav><a id="oc-next" href="#tools-occasions" hidden></a>
 <div id="bg-panel" role="group" aria-label="خلفية الصفحة" hidden><p class="th-head">ثيمات المناسبات</p><div id="th-list" role="group" aria-label="ثيمات المناسبات"></div><button type="button" id="bg-pick" class="els-btn">اختار صورة من جهازك</button><button type="button" id="bg-off" class="els-btn" hidden>رجّع الأصلية</button><input type="file" id="bg-file" accept="image/*" hidden><label id="bg-more" hidden>وضوح الصورة<input type="range" id="bg-clear" min="5" max="70" step="1"></label><p>الصورة بتتحفظ على جهازك بس.</p></div>
 <center> 
 </center>             
@@ -3341,11 +3345,11 @@ ul{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}li{display:flex
   </div>
 </section>
 
-<section id="tool-fonts" class="tp-tool"><h2>تجربة الخطوط</h2><p class="tp-hint">اكتب جملة وشوفها بالخطوط العربي والإنجليزي اللي على جهازك.</p>
+<section id="tool-fonts" class="tp-tool"><h2>تجربة الخطوط</h2><p class="tp-hint">اكتب جملة وشوفها بكل الخطوط اللي على جهازك. أول مرة المتصفح هيسألك، دوس سماح.</p>
   <div class="els-card">
     <div id="fo-tabs" class="tp-tabs" role="tablist" aria-label="لغة الخط"></div>
     <div class="els-row tp-row"><input id="fo-text" class="els-in" type="text" maxlength="120" placeholder="الجملة بالعربي" aria-label="الجملة بالعربي" style="flex:1 1 240px"><input id="fo-en" class="els-in" type="text" dir="ltr" maxlength="120" placeholder="English text" aria-label="الجملة بالإنجليزي" style="flex:1 1 240px"></div>
-    <div class="els-row tp-row fo-row2"><input id="fo-find" class="els-in" type="search" dir="auto" placeholder="دوّر باسم الخط" aria-label="دوّر باسم الخط" style="flex:1 1 150px"><label for="fo-size">الحجم</label><input id="fo-size" type="range" min="18" max="72" value="34"><button id="fo-all" class="els-btn" type="button" hidden>هات كل خطوط الجهاز</button></div>
+    <div class="els-row tp-row fo-row2"><input id="fo-find" class="els-in" type="search" dir="auto" placeholder="دوّر باسم الخط" aria-label="دوّر باسم الخط" style="flex:1 1 150px"><label for="fo-size">الحجم</label><input id="fo-size" type="range" min="18" max="72" value="34"><button id="fo-all" class="els-btn" type="button" hidden>هات كل خطوط الجهاز</button><label id="fo-wrow" hidden><input id="fo-weights" type="checkbox" checked> كل الأوزان</label></div>
     <p id="fo-count" class="tp-note"></p>
     <div id="fo-list"></div>
   </div>
@@ -4652,8 +4656,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
   /* Font preview, Arabic and English. A font covers a language when the sample keeps one width whatever the fallback font is */
   var KNOWN=['Cairo','Tajawal','Almarai','Amiri','Alexandria','Changa','El Messiri','Lateef','Scheherazade New','Reem Kufi','Noto Kufi Arabic','Noto Naskh Arabic','Noto Sans Arabic','Droid Arabic Kufi','Droid Arabic Naskh','IBM Plex Sans Arabic','Markazi Text','Mada','Harmattan','Lalezar','Lemonada','Rakkas','Aref Ruqaa','Jomhuria','Katibeh','Mirza','Baloo Bhaijaan 2','Vazirmatn','Readex Pro','Rubik','Zain','Kufam','Marhey','Tahoma','Arial','Times New Roman','Segoe UI','Courier New','Arabic Typesetting','Traditional Arabic','Simplified Arabic','Sakkal Majalla','Andalus','Aldhabi','Urdu Typesetting','Microsoft Uighur','Arial Unicode MS','DIN Next LT Arabic','GE SS Two','GE SS Unique','GE Dinar One','Frutiger LT Arabic','Helvetica Neue LT Arabic','Neo Sans Arabic','Adobe Arabic','Myriad Arabic','29LT Bukra','The Sans Arabic','Hacen Liner Screen','Hacen Tunisia','Geeza Pro','Baghdad','Al Nile','Damascus','DecoType Naskh','KufiStandardGK','Lama Sans','Expo Arabic','Ping AR + LT',
     'Arial Black','Arial Narrow','Bahnschrift','Calibri','Cambria','Candara','Cascadia Code','Comic Sans MS','Consolas','Constantia','Corbel','Franklin Gothic Medium','Gabriola','Georgia','Impact','Ink Free','Lucida Console','Lucida Sans Unicode','Palatino Linotype','Segoe Print','Segoe Script','Sitka Text','Sylfaen','Trebuchet MS','Verdana','Book Antiqua','Bookman Old Style','Century Gothic','Century Schoolbook','Garamond','Gill Sans MT','Rockwell','Tw Cen MT','Brush Script MT','Cooper Black','Baskerville Old Face','Bodoni MT','Britannic Bold','Broadway','Helvetica','Helvetica Neue','Futura','Avenir','Avenir Next','Didot','Optima','Gill Sans','American Typewriter','Menlo','Monaco','Myriad Pro','Minion Pro','Adobe Garamond Pro','DIN Next LT Pro','Gotham','Proxima Nova','Neue Haas Grotesk Display Pro','Roboto','Open Sans','Lato','Montserrat','Poppins','Inter','Oswald','Raleway','Nunito','Playfair Display','Merriweather','Ubuntu','Bebas Neue','Anton','Bangers','Pacifico','Lobster','Righteous','Outfit','DM Sans','Work Sans','Manrope','Barlow','Quicksand','Josefin Sans','Archivo','Space Grotesk','Dancing Script','Permanent Marker','Abril Fatface'];
-  var SYMBOLS=/wingdings|webdings|marlett|^symbol$|mdl2|fluent icons|emoji|mt extra|bookshelf|zwadobef/i,FONT_AR='أبجد هوز حطي كلمن سعفص قرشت ثخذ ضظغ',FONT_EN='Hamburgefonstiv ABCDEFG',FONT_TABS=[['all','الكل'],['ar','عربي'],['en','إنجليزي']];
-  var pen=null,fonts=null,fontTab='all',fontsRead=false,fontTimer=0;
+  var SYMBOLS=/wingdings|webdings|marlett|^symbol$|mdl2|fluent icons|emoji|mt extra|bookshelf|zwadobef/i,FONT_AR='أبجد هوز حطي كلمن سعفص قرشت ثخذ ضظغ',FONT_EN='Hamburgefonstiv ABCDEFG',FONT_TABS=[['all','الكل'],['ar','عربي'],['en','إنجليزي'],['other','رموز وغيرها']];
+  var pen=null,fonts=null,fontTab='all',fontsRead=false,fontTimer=0,fontAsked=false,fontBusy=false,fontBlocked=false,fontSets=null;
   function fontWidth(stack,text){pen=pen||make('canvas').getContext('2d');pen.font='60px '+stack;return pen.measureText(text).width}
   function quoted(f){return'"'+f.replace(/["\\]/g,'')+'"'}
   function canMeasure(){return fontWidth('"no such font 1",Tahoma',FONT_AR)!==fontWidth('"no such font 1","Times New Roman"',FONT_AR)}
@@ -4664,38 +4668,61 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
     if(!fonts)fonts=canMeasure()?sortFonts(KNOWN):[];
     [].forEach.call(el('fo-tabs').children,function(b,i){
       var k=FONT_TABS[i][0],n=k==='all'?fonts.length:fonts.filter(function(f){return f[k]}).length;
-      b.textContent=FONT_TABS[i][1]+' '+n;b.setAttribute('aria-selected',k===fontTab);
+      b.hidden=k==='other'&&!n;b.textContent=FONT_TABS[i][1]+' '+n;b.setAttribute('aria-selected',k===fontTab);
     });
-    el('fo-text').hidden=fontTab==='en';el('fo-en').hidden=fontTab==='ar';
+    el('fo-text').hidden=fontTab==='en'||fontTab==='other';el('fo-en').hidden=fontTab==='ar';el('fo-all').hidden=!window.queryLocalFonts||fontsRead;el('fo-wrow').hidden=!fontSets;
     var list=fonts.filter(function(f){return(fontTab==='all'||f[fontTab])&&(!q||f.n.toLowerCase().indexOf(q)>=0)});
     box.textContent='';
-    el('fo-count').textContent=!fonts.length?'المتصفح أو الجهاز ده مش بيسمح بقراية الخطوط. جرّبها من الكمبيوتر.':!list.length?'مفيش خط بالاسم ده.':'دوس على أي خط عشان تنسخ اسمه.'+(fontsRead?'':window.queryLocalFonts?' دي الخطوط المشهورة بس. دوس "هات كل خطوط الجهاز" عشان تشوف الباقي.':' دي الخطوط المشهورة بس، لأن المتصفح ده مش بيقرا كل الخطوط.');
+    if(!fontBusy)el('fo-count').textContent=!fonts.length?'المتصفح أو الجهاز ده مش بيسمح بقراية الخطوط. جرّبها من الكمبيوتر.':!list.length?'مفيش خط بالاسم ده.':'دوس على أي خط عشان تنسخ اسمه.'+(fontsRead?' دي كل الخطوط اللي على جهازك.':fontBlocked?' دي الخطوط المشهورة بس، لأن المتصفح مانع قراية الباقي. دوس على العلامة اللي جنب عنوان الموقع فوق، واسمح بالخطوط، وحدّث الصفحة.':window.queryLocalFonts?' دي الخطوط المشهورة بس. دوس "هات كل خطوط الجهاز" ووافق عشان تشوف الباقي.':window.isSecureContext===false?' دي الخطوط المشهورة بس. عشان تشوف كل خطوط جهازك افتح الأداة من elsaftygr.github.io':' دي الخطوط المشهورة بس. عشان تشوف كل خطوط جهازك افتح الصفحة من كروم أو إيدج على الكمبيوتر.');
     list.forEach(function(f){
       var b=button('tp-font','','نسخ اسم الخط '+f.n,function(){copy(f.n,'اتنسخ اسم الخط: '+f.n)});b.appendChild(make('small','',f.n));
       [['ar',ar],['en',en]].forEach(function(x){
         if(!f[x[0]]||(fontTab!=='all'&&fontTab!==x[0])||(!x[1]&&fontTab==='all'&&f.ar))return;
-        var s=make('span','fo-'+x[0],x[1]||f.n);s.style.setProperty('font-family',quoted(f.n),'important');s.style.setProperty('font-size',size+'px','important');b.appendChild(s);
+        var s=make('span','fo-'+x[0],x[1]||f.n);s.style.setProperty('font-family',f.css||quoted(f.n),'important');s.style.setProperty('font-size',size+'px','important');b.appendChild(s);
       });
+      if(f.other){var s=make('span','fo-en',f.draws?en||'ABC abc 123':'الخط ده مفيهوش حروف عربي ولا إنجليزي');if(f.draws){s.style.setProperty('font-family',f.css||quoted(f.n),'important');s.style.setProperty('font-size',size+'px','important')}b.appendChild(s)}
       box.appendChild(b);
     });
   }
   function readFonts(quiet){
+    if(fontBusy||fontsRead)return;fontBusy=true;
+    function stop(){fontBusy=false;function end(){drawFonts();if(!quiet)toast('المتصفح ما سمحش بقراية كل الخطوط.')}
+      if(navigator.permissions)navigator.permissions.query({name:'local-fonts'}).then(function(p){fontBlocked=p.state==='denied';end()},end);else end()}
     window.queryLocalFonts().then(function(list){
-      if(!list.length){if(!quiet)toast('المتصفح ما سمحش بقراية كل الخطوط.');return}
-      var names=[];KNOWN.concat(list.map(function(f){return f.family})).forEach(function(n){if(names.indexOf(n)<0)names.push(n)});
-      fonts=sortFonts(names).sort(function(a,b){return a.n.localeCompare(b.n)});fontsRead=true;drawFonts();
-      if(!quiet)toast('لقينا '+fonts.length+' خط على جهازك.');
-    }).catch(function(){if(!quiet)toast('المتصفح ما سمحش بقراية كل الخطوط.')});
+      if(!list.length)return stop();
+      var by=new Map();list.forEach(function(f){if(!by.has(f.family))by.set(f.family,[]);by.get(f.family).push(f)});
+      var names=Array.from(by.keys()),fams=[],faces=[],seen=new Set(),i=0,able=canMeasure();
+      (function step(){
+        var end=performance.now()+25;
+        while(i<names.length&&performance.now()<end){
+          var n=names[i++],sym=SYMBOLS.test(n),ar=!sym&&(!able||covers(n,FONT_AR)),en=!sym&&(!able||covers(n,FONT_EN)),o=!ar&&!en;
+          fams.push({n:n,ar:ar,en:en,other:o,draws:true});
+          by.get(n).forEach(function(f){
+            var st=f.style&&!/^(regular|normal)$/i.test(f.style)?' '+f.style:'',label=n+st,css='';if(seen.has(label))return;seen.add(label);
+            if(f.postscriptName&&window.FontFace){var id='els-face-'+faces.length;document.fonts.add(new FontFace(id,'local('+quoted(f.postscriptName)+')'));css='"'+id+'",'+quoted(n)}
+            faces.push({n:label,css:css,ar:ar,en:en,other:o,draws:true});
+          });
+        }
+        if(i<names.length){el('fo-count').textContent='بنقرا خطوط جهازك: '+i+' من '+names.length;setTimeout(step,0);return}
+        function order(a,b){return a.other-b.other||a.n.localeCompare(b.n)}
+        fontSets=[fams.sort(order),faces.sort(order)];fonts=fontSets[el('fo-weights').checked?1:0];fontBusy=false;fontsRead=true;drawFonts();
+        if(!quiet)toast('لقينا '+fonts.length+' خط على جهازك.');
+      })();
+    }).catch(stop);
   }
   FONT_TABS.forEach(function(t){var b=button('tp-tab',t[1],'',function(){fontTab=t[0];drawFonts()});b.setAttribute('role','tab');el('fo-tabs').appendChild(b)});
   ['fo-text','fo-en','fo-size','fo-find'].forEach(function(id){el(id).addEventListener('input',function(){clearTimeout(fontTimer);fontTimer=setTimeout(drawFonts,120)})});
   el('fo-all').hidden=!window.queryLocalFonts;
-  el('fo-all').onclick=function(){readFonts(false)};
+  el('fo-weights').onchange=function(){if(fontSets){fonts=fontSets[this.checked?1:0];drawFonts()}};
+  el('fo-all').onclick=function(){fontAsked=true;readFonts(false)};
+  /* The browser only lets a page ask after a click or a key, so the click that opens the tool is used, or the first one inside it */
+  function askFonts(){if(fontAsked||fontsRead||!window.queryLocalFonts||location.hash!=='#tools-fonts'||(navigator.userActivation&&!navigator.userActivation.isActive))return;fontAsked=true;readFonts(true)}
+  window.addEventListener('hashchange',askFonts);['click','keydown'].forEach(function(n){el('tool-fonts').addEventListener(n,askFonts)});
   /* Already allowed on an earlier visit: read them all without asking again */
   if(window.queryLocalFonts&&navigator.permissions)try{navigator.permissions.query({name:'local-fonts'}).then(function(p){if(p.state==='granted')readFonts(true)},function(){})}catch(e){}
 
   /* Occasions */
-  var fixed={'1-1':'رأس السنة الميلادية','1-7':'عيد الميلاد المجيد','1-25':'عيد الشرطة وثورة 25 يناير','2-14':'عيد الحب (فالنتاين)','3-8':'اليوم العالمي للمرأة','3-21':'عيد الأم','4-25':'عيد تحرير سيناء','4-27':'اليوم العالمي للتصميم','5-1':'عيد العمال','6-21':'عيد الأب','6-30':'ثورة 30 يونيو','7-23':'ثورة 23 يوليو','10-5':'اليوم العالمي للمعلم','10-6':'نصر أكتوبر','11-4':'عيد الحب المصري','11-11':'عروض 11.11','11-20':'عيد الطفولة','12-25':'الكريسماس'};
+  var fixed={'1-1':'رأس السنة الميلادية','1-7':'عيد الميلاد المجيد','1-25':'عيد الشرطة وثورة 25 يناير','2-14':'عيد الحب (فالنتاين)','2-22':'يوم التأسيس السعودي','3-11':'يوم العلم السعودي','3-27':'يوم السعودية الخضراء','9-23':'اليوم الوطني السعودي','3-8':'اليوم العالمي للمرأة','3-21':'عيد الأم','4-25':'عيد تحرير سيناء','4-27':'اليوم العالمي للتصميم','5-1':'عيد العمال','6-21':'عيد الأب','6-30':'ثورة 30 يونيو','7-23':'ثورة 23 يوليو','10-5':'اليوم العالمي للمعلم','10-6':'نصر أكتوبر','11-4':'عيد الحب المصري','11-11':'عروض 11.11','11-20':'عيد الطفولة','12-25':'الكريسماس'};
   var hijriDays={'1-1':'رأس السنة الهجرية','1-10':'عاشوراء','3-12':'المولد النبوي','7-27':'الإسراء والمعراج','8-15':'نصف شعبان','9-1':'أول رمضان','10-1':'عيد الفطر','12-9':'وقفة عرفات','12-10':'عيد الأضحى'};
   var hijri=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric',day:'numeric'});
   function copticEaster(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,n=d+e+114;return Date.UTC(y,Math.floor(n/31)-1,n%31+1)+13*DAY}
@@ -6543,6 +6570,10 @@ render();
       'عيد الميلاد المجيد':[0,'خلفية ليلية هادية بنجمة دهبي وشموع، والتهنئة في النص.','عيد ميلاد مجيد. كل سنة وإنتم بخير وسلام ومحبة.'],
       'عيد الشرطة وثورة 25 يناير':[1,'ألوان علم مصر بحركة قماش، ونسر دهبي صغير.','كل سنة ومصر بخير وأمان. تحية لكل اللي بيحموا البلد.'],
       'عيد الحب (فالنتاين)':[2,'منتجك متغلف كهدية، بشريط أحمر وإضاءة دافية.','لسه بتفكر في الهدية؟ اختارها واكتب عليها اسم اللي بتحبه. اطلب دلوقتي وتلحق معادها.'],
+      'يوم التأسيس السعودي':[5,'بيوت طين من الدرعية ونخل وقت الغروب، بألوان رملي وبني، وسنة 1727 كبيرة في النص.','يوم التأسيس، 22 فبراير. من 1727 وحكاية المملكة مكملة. كل عام والمملكة العربية السعودية وأهلها بخير وعز.'],
+      'يوم العلم السعودي':[5,'العلم السعودي بيرفرف على سما صافية. عليه الشهادة، فماتقصّوش ولا تكتب فوقه ولا تطبعه على منتج.','يوم العلم، 11 مارس. راية التوحيد عالية دايمًا. كل عام والمملكة العربية السعودية بعز وأمان.'],
+      'يوم السعودية الخضراء':[5,'شتلة خضرا طالعة من رمل الصحرا، ومساحة فاضية حواليها.','يوم مبادرة السعودية الخضراء، 27 مارس. كل شجرة بنزرعها النهارده ضل لبكرة.'],
+      'اليوم الوطني السعودي':[5,'أخضر وأبيض، ونخلة وسيفين، وأبراج الرياض بالليل مع ألعاب نارية.','اليوم الوطني السعودي، 23 سبتمبر. كل عام والمملكة العربية السعودية في عز وازدهار.'],
       'اليوم العالمي للمرأة':[3,'رسمة خطية بسيطة لوش ست مع ورد، بلون واحد.','لكل ست بتبني وبتربي وبتشتغل: شكرًا، النهارده يومك.'],
       'الإسراء والمعراج':[0,'قبة الصخرة في ليلة كلها نجوم، ونور طالع للسما.','ذكرى الإسراء والمعراج. اللهم صلِّ على سيدنا محمد. كل سنة وإنتم طيبين.'],
       'نصف شعبان':[0,'بدر كامل فوق مآذن، ودعاء قصير بخط عربي.','ليلة النصف من شعبان. اللهم بلّغنا رمضان وإنت راضي عنا.'],
@@ -6600,9 +6631,9 @@ render();
     function keep(){put('els-occ',S)}
     function draw(){
       var l=el('list'),a=year().filter(function(o){return cat<0||o.t[0]===cat});l.textContent='';a.forEach(function(o){l.appendChild(item(o))});if(!a.length)l.appendChild(make('li','none','مفيش مناسبات هنا لسه.'));
-      [].forEach.call(el('cats').children,function(b){b.setAttribute('aria-pressed',String(b.v===cat));if(b.v===4)b.hidden=!S.mine.length});el('on').checked=S.on;remind();
+      [].forEach.call(el('cats').children,function(b){b.setAttribute('aria-pressed',String(b.v===cat));if(b.v===4)b.hidden=!S.mine.length});el('on').checked=S.on;remind();sign();
     }
-    [[-1,'الكل']].concat(K.map(function(n,i){return[i,n]}),[[4,'مناسباتي']]).forEach(function(c){var b=button('',c[1],function(){cat=c[0];draw()});b.v=c[0];el('cats').appendChild(b)});
+    [[-1,'الكل']].concat(K.map(function(n,i){return[i,n]}),[[5,'سعودي'],[4,'مناسباتي']]).forEach(function(c){var b=button('',c[1],function(){cat=c[0];draw()});b.v=c[0];el('cats').appendChild(b)});
     el('on').onchange=function(){S.on=this.checked;keep();draw();say(S.on?'هفكّرك قبل كل مناسبة بأسبوعين لما تفتح الصفحة.':'التنبيه اتقفل.')};
     el('mine').onsubmit=function(e){
       e.preventDefault();var n=el('name').value.trim(),d=/^\d{4}-(\d\d)-(\d\d)$/.exec(el('day').value);if(!n||!d){say('اكتب اسم المناسبة واختار تاريخها.');return}
@@ -6615,6 +6646,12 @@ render();
       function done(){var now=today();Object.keys(S.seen).forEach(function(k){if(!(Date.parse(k.split('|').pop())>=now))delete S.seen[k]});S.seen[id(o)]=1;keep();remind()}
       note.appendChild(button('oc-see','شوف الفكرة',function(){cat=-1;show=id(o);done();draw();location.hash='#tools-occasions'}));var x=button('oc-x','×',done);x.setAttribute('aria-label','تمام، شفتها');note.appendChild(x);document.body.appendChild(note);
     }
+    /* The next occasion, always shown under the main icons */
+    function sign(){
+      var a=document.getElementById('oc-next'),o=year()[0];if(!a)return;a.hidden=!o;if(!o)return;a.textContent='';a.className=o.i<=14?'soon':'';a.appendChild(make('i'));a.appendChild(make('span','',o.i?'المناسبة الجاية:':'مناسبة النهارده:'));a.appendChild(make('b','',o.n));if(o.i)a.appendChild(make('span','',left(o.i)));
+      a.onclick=function(){cat=-1;show=id(o);draw()};
+    }
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)sign()});setInterval(sign,6e5);
     window.elsOcc={draw:draw,valid:function(v){return !!clean(v)}};draw();
   })();
   theme();
