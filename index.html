@@ -3353,8 +3353,8 @@ ul{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}li{display:flex
     <div id="fo-tabs" class="tp-tabs" role="tablist" aria-label="لغة الخط"></div>
     <div class="els-row tp-row"><input id="fo-text" class="els-in" type="text" maxlength="120" placeholder="الجملة بالعربي" aria-label="الجملة بالعربي" style="flex:1 1 240px"><input id="fo-en" class="els-in" type="text" dir="ltr" maxlength="120" placeholder="English text" aria-label="الجملة بالإنجليزي" style="flex:1 1 240px"></div>
     <div class="els-row tp-row fo-row2"><input id="fo-find" class="els-in" type="search" dir="auto" placeholder="دوّر باسم الخط" aria-label="دوّر باسم الخط" style="flex:1 1 150px"><label for="fo-size">الحجم</label><input id="fo-size" type="range" min="18" max="72" value="34"><button id="fo-all" class="els-btn" type="button" hidden>هات كل خطوط الجهاز</button><label id="fo-wrow" hidden><input id="fo-weights" type="checkbox" checked> كل الأوزان</label></div>
-    <div class="els-row tp-row fo-row2"><button id="fo-files" class="els-btn" type="button">+ ضيف ملفات خطوط</button><button id="fo-folder" class="els-btn" type="button">+ ضيف فولدر بكل اللي جواه</button><input id="fo-file-in" type="file" accept=".ttf,.otf,.woff,.woff2,.zip" multiple hidden aria-label="ملفات الخطوط"><input id="fo-folder-in" type="file" webkitdirectory multiple hidden aria-label="فولدر الخطوط"></div>
-    <p class="tp-note"><span class="fo-drag">اختار الفولدر الكبير، وهناخد الخطوط السايبة فيه واللي جوه كل الفولدرات والملفات المضغوطة ZIP. أو حدّد الملفات والفولدرات مع بعض واسحبهم هنا.</span> بيبانوا لحد ما تقفل الصفحة، ومش بيترفعوا على النت.</p>
+    <div class="els-row tp-row fo-row2"><button id="fo-files" class="els-btn" type="button">+ ضيف ملفات خطوط</button><button id="fo-folder" class="els-btn" type="button">+ ضيف فولدر بكل اللي جواه</button><button id="fo-clear" class="els-btn" type="button" hidden>شيل خطوطي</button><button id="fo-back" class="els-btn" type="button" hidden>افتح خطوطي</button><input id="fo-file-in" type="file" accept=".ttf,.otf,.woff,.woff2,.zip" multiple hidden aria-label="ملفات الخطوط"><input id="fo-folder-in" type="file" webkitdirectory multiple hidden aria-label="فولدر الخطوط"></div>
+    <p class="tp-note"><span class="fo-drag">اختار الفولدر الكبير، وهناخد الخطوط السايبة فيه واللي جوه كل الفولدرات والملفات المضغوطة ZIP. أو حدّد الملفات والفولدرات مع بعض واسحبهم هنا.</span> <span id="fo-keep"></span></p>
     <p id="fo-count" class="tp-note" aria-live="polite"></p>
     <div id="fo-list"></div>
   </div>
@@ -4678,7 +4678,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
     });
     el('fo-text').hidden=fontTab==='en'||fontTab==='other';el('fo-en').hidden=fontTab==='ar';el('fo-all').hidden=!window.queryLocalFonts||fontsRead;el('fo-wrow').hidden=!fontSets;
     var list=all.filter(function(f){return(fontTab==='all'||f[fontTab])&&(!q||f.n.toLowerCase().indexOf(q)>=0)});
-    box.textContent='';
+    box.textContent='';el('fo-clear').hidden=fontTab!=='added';
     if(!fontBusy&&!fontAdding)el('fo-count').textContent=!all.length?'المتصفح أو الجهاز ده مش بيسمح بقراية الخطوط. جرّبها من الكمبيوتر.':!list.length?'مفيش خط بالاسم ده.':'دوس على أي خط عشان تنسخ اسمه.'+(fontsRead?' دي كل الخطوط اللي على جهازك.':fontBlocked?' دي الخطوط المشهورة بس، لأن المتصفح مانع قراية الباقي. دوس على العلامة اللي جنب عنوان الموقع فوق، واسمح بالخطوط، وحدّث الصفحة.':window.queryLocalFonts?' دي الخطوط المشهورة بس. دوس "هات كل خطوط الجهاز" ووافق عشان تشوف الباقي.':window.isSecureContext===false?' دي الخطوط المشهورة بس. عشان تشوف كل خطوط جهازك افتح الأداة من elsaftygr.github.io':' دي الخطوط المشهورة بس. عشان تشوف كل خطوط جهازك افتح الصفحة من كروم أو إيدج على الكمبيوتر.');
     list.forEach(function(f){
       var b=button('tp-font','','نسخ اسم الخط '+f.n,function(){copy(f.n,'اتنسخ اسم الخط: '+f.n)});b.appendChild(make('small','',f.n));
@@ -4760,37 +4760,117 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
       (function more(){reader.readEntries(function(part){if(part.length){all=all.concat([].slice.call(part));more()}else Promise.all(all.map(walkFiles)).then(function(x){r([].concat.apply([],x))})},function(){r([])})})();
     });
   }
-  var FONT_FILE=/\.(ttf|otf|woff2?)$/i;
-  function addFontFiles(files){
-    var list=[].filter.call(files||[],function(f){return(FONT_FILE.test(f.name)||/\.zip$/i.test(f.name))&&!/^\._/.test(f.name)}),bad=0,fresh=0,twice=0,i=0;
-    if(!list.length){toast(files&&files.length?'مفيش ملفات خطوط هنا. الملفات المطلوبة TTF أو OTF أو WOFF أو ZIP.':'ما اخترتش ملفات.');return}
-    if(fontAdding)return;fontAdding=true;el('fo-files').disabled=el('fo-folder').disabled=true;
-    (function next(){
-      if(i>=list.length){
-        fontAdding=false;el('fo-files').disabled=el('fo-folder').disabled=false;
-        if(fresh){fontAdded.sort(function(a,b){return a.n.localeCompare(b.n)});fontTab='added';el('fo-find').value=''}
-        drawFonts();
-        toast((fresh?'ضفنا '+fresh+' خط.':'مفيش خطوط جديدة.')+(twice?' '+twice+' موجود قبل كده.':'')+(bad?' '+bad+' ملف ما اتفتحش.':''));return;
-      }
-      var f=list[i++],key=f.name+'|'+f.size;el('fo-count').textContent='بنضيف الخطوط: '+i+' من '+list.length;
-      if(fontAdded.some(function(x){return x.key===key})){twice++;setTimeout(next,0);return}
-      f.arrayBuffer().then(function(buf){
-        if(/\.zip$/i.test(f.name))return zipFonts(buf).then(function(inside){list=list.concat(inside)});
-        var id='els-file-'+(++fontFileId),name=fontFileName(buf,f.name);
-        return new FontFace(id,buf).load().then(function(face){
-          document.fonts.add(face);var able=canMeasure(),ar=!able||covers(id,FONT_AR),en=!able||covers(id,FONT_EN);
-          fontAdded.push({n:name,key:key,css:quoted(id),ar:ar,en:en,other:!ar&&!en,draws:true,added:true});fresh++;
-        });
-      }).catch(function(){bad++}).then(function(){setTimeout(next,0)});
-    })();
+  var FONT_FILE=/\.(ttf|otf|woff2?)$/i,FONT_ZIP=/\.zip$/i,fontMeta={},fontWaiting=[],fontQueue=Promise.resolve(),fontDb=null,linksRead=null,backAsked=false,CAN_LINK=!!window.showDirectoryPicker&&!!window.indexedDB;
+  function byFontName(a,b){return a.n.localeCompare(b.n)}
+  function wanted(name){return(FONT_FILE.test(name)||FONT_ZIP.test(name))&&!/^\._/.test(name)}
+  /* Only the place of the fonts is remembered (and their names), never a copy of them */
+  function linkStore(work){
+    if(!fontDb)fontDb=new Promise(function(ok,no){var r=indexedDB.open('els-font-links',1);r.onupgradeneeded=function(){r.result.createObjectStore('links',{keyPath:'id'})};r.onsuccess=function(){r.result.onversionchange=function(){r.result.close();fontDb=null};ok(r.result)};r.onerror=function(){fontDb=null;no(r.error)}});
+    return fontDb.then(function(db){return new Promise(function(ok,no){var t=db.transaction('links','readwrite'),q=work(t.objectStore('links'));t.oncomplete=function(){ok(q&&q.result)};t.onerror=t.onabort=function(){no(t.error)}})});
   }
-  el('fo-files').onclick=function(){el('fo-file-in').click()};el('fo-folder').onclick=function(){el('fo-folder-in').click()};
+  function readLinks(){
+    if(!linksRead)linksRead=!CAN_LINK?Promise.resolve([]):linkStore(function(s){return s.getAll()}).then(function(l){
+      l.forEach(function(x){if(x.id==='meta')fontMeta=x.m||{}});return l.filter(function(x){return x.handle});
+    }).catch(function(){return[]});
+    return linksRead;
+  }
+  function busyFonts(on){fontAdding=on;el('fo-files').disabled=el('fo-folder').disabled=on}
+  /* how: 'kept' will be there next time, 'back' is a returning visit, otherwise until the page closes */
+  function addFontFiles(files,how){
+    busyFonts(true);var job=fontQueue.then(function(){return addNow(files,how)}).then(function(n){busyFonts(false);drawFonts();return n},function(){busyFonts(false);drawFonts()});fontQueue=job;return job;
+  }
+  function addNow(files,how){
+    var list=[].filter.call(files||[],function(f){return wanted(f.name)}),bad=0,fresh=0,twice=0,i=0,learned=false;
+    if(!list.length){if(how!=='back')toast(files&&files.length||how?'مفيش ملفات خطوط هنا. الملفات المطلوبة TTF أو OTF أو WOFF أو ZIP.':'ما اخترتش ملفات.');return 0}
+    return new Promise(function(done){
+      function push(id,key,m){fontAdded.push({n:m.n,key:key,css:quoted(id),ar:m.ar,en:m.en,other:!m.ar&&!m.en,draws:true,added:true});fresh++}
+      function finish(){
+        if(fresh){fontAdded.sort(byFontName);if(how!=='back'){fontTab='added';el('fo-find').value=''}}
+        if(learned&&how)linkStore(function(s){s.put({id:'meta',m:fontMeta})}).catch(function(){});
+        if(how!=='back')toast((fresh?'ضفنا '+fresh+' خط'+(how==='kept'?'، وهتلاقيهم المرة الجاية.':'، لحد ما تقفل الصفحة.'):'مفيش خطوط جديدة.')+(twice?' '+twice+' موجود قبل كده.':'')+(bad?' '+bad+' ملف ما اتفتحش.':''));
+        done(fresh);
+      }
+      function next(){
+        var t=performance.now();
+        while(i<list.length){
+          var f=list[i++],key=f.name+'|'+f.size;
+          if(fontAdded.some(function(x){return x.key===key})){twice++;continue}
+          if(how==='back'&&fontMeta[key]&&!FONT_ZIP.test(f.name)){
+            /* Known from an earlier visit: the file itself is read only when it is drawn */
+            var known='els-file-'+(++fontFileId);document.fonts.add(new FontFace(known,'url('+URL.createObjectURL(f)+')'));push(known,key,fontMeta[key]);
+            if(performance.now()-t>25){setTimeout(next,0);return}
+            continue;
+          }
+          el('fo-count').textContent='بنضيف الخطوط: '+i+' من '+list.length;read(f,key);return;
+        }
+        finish();
+      }
+      function read(f,key){
+        f.arrayBuffer().then(function(buf){
+          if(FONT_ZIP.test(f.name))return zipFonts(buf).then(function(inside){list=list.concat(inside)});
+          var id='els-file-'+(++fontFileId),name=fontFileName(buf,f.name);
+          return new FontFace(id,buf).load().then(function(face){
+            document.fonts.add(face);var able=canMeasure(),m={n:name,ar:!able||covers(id,FONT_AR),en:!able||covers(id,FONT_EN)};
+            fontMeta[key]=m;learned=true;push(id,key,m);
+          });
+        }).catch(function(){bad++}).then(function(){setTimeout(next,0)});
+      }
+      next();
+    });
+  }
+  /* The font files of a remembered place, with every folder inside it */
+  function walkHandle(h){
+    if(h.kind==='file')return wanted(h.name)?h.getFile().then(function(f){return[f]},function(){return[]}):Promise.resolve([]);
+    var it=h.values(),all=[];
+    function more(){return it.next().then(function(r){if(r.done)return;all.push(walkHandle(r.value));return more()})}
+    return more().catch(function(){}).then(function(){return Promise.all(all)}).then(function(x){return [].concat.apply([],x)});
+  }
+  function walkHandles(l){return Promise.all(l.map(walkHandle)).then(function(x){return [].concat.apply([],x)})}
+  function addHandles(l){
+    l=l.filter(Boolean);if(!l.length)return;busyFonts(true);el('fo-count').textContent='بندوّر على الخطوط جوه الفولدرات...';
+    return readLinks().then(function(links){
+      return Promise.all(l.map(function(h){return Promise.all(links.map(function(x){return x.handle.isSameEntry(h)})).then(function(same){
+        if(same.indexOf(true)>=0)return;var x={id:'l'+Date.now()+Math.random(),handle:h};return linkStore(function(s){s.put(x)}).then(function(){x.open=true;links.push(x)});
+      })}));
+    }).then(function(){return'kept'},function(){return''}).then(function(how){return walkHandles(l).then(function(files){return addFontFiles(files,how)})});
+  }
+  /* On a later visit the browser may ask once more before the folder is read, and only after a click */
+  function backFonts(ask){
+    return readLinks().then(function(links){
+      if(!links.length)return;
+      var todo=links.filter(function(x){return!x.open}),ready=[];
+      return todo.reduce(function(p,x){return p.then(function(){return x.handle.queryPermission({mode:'read'})}).then(function(s){return s!=='granted'&&ask?x.handle.requestPermission({mode:'read'}):s}).catch(function(){return'prompt'}).then(function(s){if(s==='granted'){x.open=true;ready.push(x.handle)}})},Promise.resolve()).then(function(){
+        fontWaiting=links.filter(function(x){return!x.open});el('fo-back').hidden=!fontWaiting.length;
+        if(ready.length)return walkHandles(ready).then(function(files){return addFontFiles(files,'back')});
+      });
+    });
+  }
+  function clicked(){return!navigator.userActivation||navigator.userActivation.isActive}
+  function openFonts(){if(location.hash==='#tools-fonts'){if(clicked())backAsked=true;backFonts(clicked())}}
+  function pickFonts(how,input){
+    if(!CAN_LINK){el(input).click();return}
+    how().then(function(h){return addHandles([].concat(h))}).catch(function(e){if(e&&e.name!=='AbortError')el(input).click()});
+  }
+  el('fo-files').onclick=function(){pickFonts(function(){return window.showOpenFilePicker({multiple:true,types:[{description:'خطوط',accept:{'font/ttf':['.ttf'],'font/otf':['.otf'],'font/woff':['.woff'],'font/woff2':['.woff2'],'application/zip':['.zip']}}]})},'fo-file-in')};
+  el('fo-folder').onclick=function(){pickFonts(function(){return window.showDirectoryPicker({id:'els-fonts',mode:'read'})},'fo-folder-in')};
+  el('fo-back').onclick=function(e){e.stopPropagation();backFonts(true)};
   ['fo-file-in','fo-folder-in'].forEach(function(id){el(id).onchange=function(){addFontFiles([].slice.call(this.files));this.value=''}});
   el('fo-folder').hidden=!('webkitdirectory' in el('fo-folder-in'))||matchMedia('(pointer:coarse)').matches;
+  el('fo-keep').textContent=CAN_LINK?'الصفحة بتفتكر مكان الخطوط بس وتقراها منه كل مرة، من غير ما تنسخها ولا تاخد مساحة، ومش بتترفع على النت.':'بيبانوا لحد ما تقفل الصفحة، ومش بيترفعوا على النت.';
+  el('fo-clear').onclick=function(){
+    readLinks().then(function(links){
+      var was=fontAdded,old=links.slice(),meta=fontMeta;fontAdded=[];fontMeta={};links.length=0;fontWaiting=[];el('fo-back').hidden=true;if(fontTab==='added')fontTab='all';drawFonts();
+      var done=CAN_LINK?linkStore(function(s){s.clear()}).catch(function(){}):Promise.resolve();
+      window.elsUndo('خطوطك اتشالت من الصفحة، وملفاتك زي ما هي.',function(){fontAdded=was.concat(fontAdded).sort(byFontName);fontMeta=meta;[].push.apply(links,old);fontTab='added';drawFonts();if(old.length)done.then(function(){return linkStore(function(s){old.forEach(function(x){s.put({id:x.id,handle:x.handle})});s.put({id:'meta',m:meta})})}).catch(function(){})});
+    });
+  };
+  el('tool-fonts').addEventListener('click',function(){if(!backAsked&&fontWaiting.length&&clicked()){backAsked=true;backFonts(true)}});
+  window.addEventListener('hashchange',openFonts);openFonts();
   el('tool-fonts').addEventListener('dragover',function(e){e.preventDefault()});
-  el('tool-fonts').addEventListener('drop',function(e){e.preventDefault();
-    var plain=[].slice.call(e.dataTransfer.files),got=[].map.call(e.dataTransfer.items||[],function(x){return x.webkitGetAsEntry?x.webkitGetAsEntry():null}).filter(Boolean);
-    if(!got.length){addFontFiles(plain);return}
+  el('tool-fonts').addEventListener('drop',function(e){
+    e.preventDefault();var items=[].filter.call(e.dataTransfer.items||[],function(x){return x.kind!=='string'}),plain=[].slice.call(e.dataTransfer.files);
+    if(CAN_LINK&&items.length&&items[0].getAsFileSystemHandle){Promise.all(items.map(function(x){return x.getAsFileSystemHandle()})).then(addHandles,function(){addFontFiles(plain)});return}
+    var got=items.map(function(x){return x.webkitGetAsEntry?x.webkitGetAsEntry():null}).filter(Boolean);if(!got.length){addFontFiles(plain);return}
     el('fo-count').textContent='بندوّر على الخطوط جوه الفولدرات...';Promise.all(got.map(walkFiles)).then(function(x){addFontFiles([].concat.apply([],x))});
   });
   ['fo-text','fo-en','fo-size','fo-find'].forEach(function(id){el(id).addEventListener('input',function(){clearTimeout(fontTimer);fontTimer=setTimeout(drawFonts,120)})});
