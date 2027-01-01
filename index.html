@@ -2733,7 +2733,7 @@ body.light-mode #content#content #oc-next{border-color:#0000001f;background:#fff
 #content#content #page-nav #fonts-link .tl-ic svg text[fill]{fill:#fff!important}
 @media(max-width:560px){#content#content #page-nav{gap:2px}#content#content #page-nav a[href="#tools"]>b{font-size:0!important;line-height:0!important}#content#content #page-nav a[href="#tools"]>b::after{content:"الأدوات";display:block;font-size:var(--t);line-height:18px}}
 @media(max-width:380px){#content#content #page-nav a>b,#content#content #page-nav a[href="#tools"]>b::after{font-size:11px}#content#content #page-nav a>i .tl-ic{--z:36px}}
-</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
+@media(pointer:coarse){#tool-fonts .fo-drag{display:none}}</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
   var list=[['القاهرة',30.0444,31.2357],['الجيزة',30.0131,31.2089],['الإسكندرية',31.2001,29.9187],['القليوبية',30.4660,31.1848],['الدقهلية',31.0409,31.3785],['الشرقية',30.5877,31.5020],['الغربية',30.7865,31.0004],['المنوفية',30.5545,31.0123],['البحيرة',31.0341,30.4682],['كفر الشيخ',31.1107,30.9388],['دمياط',31.4165,31.8133],['بورسعيد',31.2653,32.3019],['الإسماعيلية',30.5965,32.2715],['السويس',29.9668,32.5498],['شمال سيناء',31.1316,33.7984],['جنوب سيناء',28.2410,33.6220],['مطروح',31.3543,27.2373],['الفيوم',29.3084,30.8428],['بني سويف',29.0661,31.0994],['المنيا',28.1099,30.7503],['أسيوط',27.1809,31.1837],['سوهاج',26.5569,31.6948],['قنا',26.1551,32.7160],['الأقصر',25.6872,32.6396],['أسوان',24.0889,32.8998],['البحر الأحمر',27.2579,33.8116],['الوادي الجديد',25.4514,30.5464]];
@@ -3353,8 +3353,8 @@ ul{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}li{display:flex
     <div id="fo-tabs" class="tp-tabs" role="tablist" aria-label="لغة الخط"></div>
     <div class="els-row tp-row"><input id="fo-text" class="els-in" type="text" maxlength="120" placeholder="الجملة بالعربي" aria-label="الجملة بالعربي" style="flex:1 1 240px"><input id="fo-en" class="els-in" type="text" dir="ltr" maxlength="120" placeholder="English text" aria-label="الجملة بالإنجليزي" style="flex:1 1 240px"></div>
     <div class="els-row tp-row fo-row2"><input id="fo-find" class="els-in" type="search" dir="auto" placeholder="دوّر باسم الخط" aria-label="دوّر باسم الخط" style="flex:1 1 150px"><label for="fo-size">الحجم</label><input id="fo-size" type="range" min="18" max="72" value="34"><button id="fo-all" class="els-btn" type="button" hidden>هات كل خطوط الجهاز</button><label id="fo-wrow" hidden><input id="fo-weights" type="checkbox" checked> كل الأوزان</label></div>
-    <div class="els-row tp-row fo-row2"><button id="fo-files" class="els-btn" type="button">+ ضيف ملفات خطوط</button><button id="fo-folder" class="els-btn" type="button">+ ضيف فولدر خطوط</button><input id="fo-file-in" type="file" accept=".ttf,.otf,.woff,.woff2" multiple hidden aria-label="ملفات الخطوط"><input id="fo-folder-in" type="file" webkitdirectory multiple hidden aria-label="فولدر الخطوط"></div>
-    <p class="tp-note">عندك خط لسه ما اتثبتش؟ ضيف ملفه وهيبان هنا لحد ما تقفل الصفحة، ومش بيترفع على النت.</p>
+    <div class="els-row tp-row fo-row2"><button id="fo-files" class="els-btn" type="button">+ ضيف ملفات خطوط</button><button id="fo-folder" class="els-btn" type="button">+ ضيف فولدر بكل اللي جواه</button><input id="fo-file-in" type="file" accept=".ttf,.otf,.woff,.woff2,.zip" multiple hidden aria-label="ملفات الخطوط"><input id="fo-folder-in" type="file" webkitdirectory multiple hidden aria-label="فولدر الخطوط"></div>
+    <p class="tp-note"><span class="fo-drag">اختار الفولدر الكبير، وهناخد الخطوط السايبة فيه واللي جوه كل الفولدرات والملفات المضغوطة ZIP. أو حدّد الملفات والفولدرات مع بعض واسحبهم هنا.</span> بيبانوا لحد ما تقفل الصفحة، ومش بيترفعوا على النت.</p>
     <p id="fo-count" class="tp-note" aria-live="polite"></p>
     <div id="fo-list"></div>
   </div>
@@ -4735,9 +4735,35 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
       return (best||plain).slice(0,80);
     }catch(e){return plain}
   }
+  /* Font files inside a ZIP, in any folder of it */
+  function zipFonts(buf){
+    var d=new DataView(buf),at=buf.byteLength-22,low=Math.max(0,at-65535),jobs=[],i,n,p;
+    while(at>=low&&d.getUint32(at,true)!==0x06054B50)at--;
+    if(at<low)return Promise.reject(new Error('zip'));
+    for(i=0,n=d.getUint16(at+10,true),p=d.getUint32(at+16,true);i<n;i++){
+      var flag=d.getUint16(p+8,true),how=d.getUint16(p+10,true),size=d.getUint32(p+20,true),full=d.getUint32(p+24,true),len=d.getUint16(p+28,true),head=d.getUint32(p+42,true),name=new TextDecoder().decode(new Uint8Array(buf,p+46,len));
+      p+=46+len+d.getUint16(p+30,true)+d.getUint16(p+32,true);
+      if(!FONT_FILE.test(name)||/(^|\/)(__MACOSX\/|\._)/.test(name)||full>6e7)continue;
+      if(flag&1||(how!==0&&how!==8))return Promise.reject(new Error('locked'));
+      jobs.push({name:name.split('/').pop(),how:how,raw:new Uint8Array(buf,head+30+d.getUint16(head+26,true)+d.getUint16(head+28,true),size)});
+    }
+    return Promise.all(jobs.map(function(j){
+      if(!j.how)return new File([j.raw],j.name);
+      return new Response(new Blob([j.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob().then(function(b){return new File([b],j.name)});
+    }));
+  }
+  /* Everything dropped: loose files, and folders with all the folders inside them */
+  function walkFiles(entry){
+    if(entry.isFile)return new Promise(function(r){entry.file(function(f){r([f])},function(){r([])})});
+    return new Promise(function(r){
+      var reader=entry.createReader(),all=[];
+      (function more(){reader.readEntries(function(part){if(part.length){all=all.concat([].slice.call(part));more()}else Promise.all(all.map(walkFiles)).then(function(x){r([].concat.apply([],x))})},function(){r([])})})();
+    });
+  }
+  var FONT_FILE=/\.(ttf|otf|woff2?)$/i;
   function addFontFiles(files){
-    var list=[].filter.call(files||[],function(f){return/\.(ttf|otf|woff2?)$/i.test(f.name)}),bad=0,fresh=0,twice=0,i=0;
-    if(!list.length){toast(files&&files.length?'مفيش ملفات خطوط هنا. الملفات المطلوبة TTF أو OTF أو WOFF.':'ما اخترتش ملفات.');return}
+    var list=[].filter.call(files||[],function(f){return(FONT_FILE.test(f.name)||/\.zip$/i.test(f.name))&&!/^\._/.test(f.name)}),bad=0,fresh=0,twice=0,i=0;
+    if(!list.length){toast(files&&files.length?'مفيش ملفات خطوط هنا. الملفات المطلوبة TTF أو OTF أو WOFF أو ZIP.':'ما اخترتش ملفات.');return}
     if(fontAdding)return;fontAdding=true;el('fo-files').disabled=el('fo-folder').disabled=true;
     (function next(){
       if(i>=list.length){
@@ -4749,6 +4775,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
       var f=list[i++],key=f.name+'|'+f.size;el('fo-count').textContent='بنضيف الخطوط: '+i+' من '+list.length;
       if(fontAdded.some(function(x){return x.key===key})){twice++;setTimeout(next,0);return}
       f.arrayBuffer().then(function(buf){
+        if(/\.zip$/i.test(f.name))return zipFonts(buf).then(function(inside){list=list.concat(inside)});
         var id='els-file-'+(++fontFileId),name=fontFileName(buf,f.name);
         return new FontFace(id,buf).load().then(function(face){
           document.fonts.add(face);var able=canMeasure(),ar=!able||covers(id,FONT_AR),en=!able||covers(id,FONT_EN);
@@ -4761,7 +4788,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
   ['fo-file-in','fo-folder-in'].forEach(function(id){el(id).onchange=function(){addFontFiles([].slice.call(this.files));this.value=''}});
   el('fo-folder').hidden=!('webkitdirectory' in el('fo-folder-in'))||matchMedia('(pointer:coarse)').matches;
   el('tool-fonts').addEventListener('dragover',function(e){e.preventDefault()});
-  el('tool-fonts').addEventListener('drop',function(e){e.preventDefault();addFontFiles([].slice.call(e.dataTransfer.files))});
+  el('tool-fonts').addEventListener('drop',function(e){e.preventDefault();
+    var plain=[].slice.call(e.dataTransfer.files),got=[].map.call(e.dataTransfer.items||[],function(x){return x.webkitGetAsEntry?x.webkitGetAsEntry():null}).filter(Boolean);
+    if(!got.length){addFontFiles(plain);return}
+    el('fo-count').textContent='بندوّر على الخطوط جوه الفولدرات...';Promise.all(got.map(walkFiles)).then(function(x){addFontFiles([].concat.apply([],x))});
+  });
   ['fo-text','fo-en','fo-size','fo-find'].forEach(function(id){el(id).addEventListener('input',function(){clearTimeout(fontTimer);fontTimer=setTimeout(drawFonts,120)})});
   el('fo-all').hidden=!window.queryLocalFonts;
   el('fo-weights').onchange=function(){if(fontSets){fonts=fontSets[this.checked?1:0];drawFonts()}};
