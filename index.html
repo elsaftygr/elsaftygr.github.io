@@ -2752,6 +2752,10 @@ body.light-mode #content #fo-add{border-color:#c8102e80;background:#c8102e12}
 #content#content #thanks{box-sizing:border-box;width:100%;margin:0 0 12px;padding:0 14px;direction:rtl;text-align:center;font:600 15px/1.8 var(--ui);color:#f6f1ee!important}
 body.light-mode #content#content #thanks{color:#1d1a19!important}
 body.has-bg:not(.light-mode) #content#content #thanks{text-shadow:0 1px 2px #000,0 0 7px #000d,0 0 14px #0009}body.has-bg.light-mode #content#content #thanks{text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 12px #fffd}
+#sb-card{position:fixed;z-index:100001;left:50%;top:60px;box-sizing:border-box;width:min(390px,calc(100vw - 28px));padding:20px 18px 18px;transform:translateX(-50%);border:1px solid #ffd36b99;border-radius:22px;background:radial-gradient(circle at 50% -10%,#1f7a63,#07291f 70%);color:#fff;direction:rtl;text-align:center;font-family:var(--ui);box-shadow:0 18px 54px #000b}
+#sb-card svg{display:block;width:60px;height:42px;margin:0 auto 6px}#sb-card small{display:block;font:700 15px/1.6 var(--ui);color:#ffe2a0}#sb-card b{display:block;margin:4px 0 16px;font:700 23px/1.7 var(--ui);color:#fff}#sb-card div{display:flex;gap:8px}
+#sb-card button,#sb-card a{flex:1;box-sizing:border-box;min-height:44px;padding:10px 12px;border:0;border-radius:12px;background:#ffffff24;color:#fff;font:700 15px/24px var(--ui);text-decoration:none;cursor:pointer}#sb-card button{background:#ffd36b;color:#14251f}#sb-card :focus-visible{outline:2px solid #fff;outline-offset:2px}
+#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sb-try{border:1px solid #ede6df40;background:#ede6df1a;box-shadow:none;color:var(--shirt)!important}#prayer-radio-panel#prayer-radio-panel#prayer-radio-panel #sb-try:hover{background:#d3142a4d}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri&display=swap" media="print" onload="this.media='all'">
 <script>
 (function(){
@@ -2771,6 +2775,7 @@ body.has-bg:not(.light-mode) #content#content #thanks{text-shadow:0 1px 2px #000
   <button class="alert-button" id="sound-test" type="button">جرّب صوت التنبيه</button>
   <div id="prayer-radio-status" role="status">التنبيه الصوتي يعمل تلقائيًا قبل الصلاة بربع ساعة ما دامت الصفحة مفتوحة.</div>
   <div class="rs-box"><label class="rs-sw" for="rs-on">فكّرني أقوم أفرد ضهري<input id="rs-on" type="checkbox" role="switch"></label><div id="rs-more" hidden><div class="gov-row"><label for="rs-every">كل قد إيه</label><select id="rs-every"><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="40" selected>40 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option></select></div><button class="alert-button" id="rs-try" type="button">جرّب التنبيه</button><div id="rs-info" role="status"></div></div></div>
+  <div class="rs-box"><label class="rs-sw" for="sb-on">أذكار الصباح الساعة 9<input id="sb-on" type="checkbox" role="switch" checked></label><button class="alert-button" id="sb-try" type="button">جرّب إشعار الأذكار</button></div>
   </div>
 </section>
 <iframe id="prayer-soundcloud-widget" title="مشغل تنبيهات الصلاة" aria-hidden="true" tabindex="-1" allow="autoplay" width="1" height="1" data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fm_gowaida%2Ffajr-time&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;visual=false" style="position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0"></iframe>
@@ -5029,7 +5034,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{p
     'els-money':function(v){return rows(v,isJob)},'els-quote':isQuote,
     'els-lead':function(v){return LEADS.indexOf(v)>=0},
     /* No longer used, but older backup files still contain it */
-    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-space':function(v){return window.elsSpace?window.elsSpace.valid(v):isObject(v)},'els-preview':function(v){return window.elsPreview?window.elsPreview.valid(v):isObject(v)},'els-ready':function(v){return window.elsReady?window.elsReady.valid(v):isObject(v)},'els-pricing':function(v){return window.elsPricing?window.elsPricing.valid(v):isObject(v)},'els-costs':function(v){return window.elsCosts?window.elsCosts.valid(v):Array.isArray(v)},'els-lists':isObject,'els-match':function(v){return window.elsMatch?window.elsMatch.valid(v):isObject(v)},'els-theme':function(v){return v===''||THEMES.some(function(t){return t[0]===v})},'els-sheet':function(v){return window.elsSheet?window.elsSheet.valid(v):isObject(v)},'els-order':function(v){return window.elsOrder?window.elsOrder.valid(v):isObject(v)},'els-occ':function(v){return window.elsOcc?window.elsOcc.valid(v):isObject(v)},'els-rest':function(v){return window.elsRest?window.elsRest.valid(v):isObject(v)},'els-upscale':isObject,'els-tasbih':isObject,'els-studio':function(v){return window.elsStudio?window.elsStudio.valid(v):isObject(v)}
+    'els-secs':function(v){return Array.isArray(v)&&v.every(isText)},'els-poses':function(v){return rows(v,function(x){return isText(x.n)&&isObject(x.e)})},'els-pose':isObject,'els-prompts':function(v){return rows(v,function(x){return isText(x.t)})},'els-prompt':isObject,'els-price':isObject,'els-edits':Array.isArray,'els-space':function(v){return window.elsSpace?window.elsSpace.valid(v):isObject(v)},'els-preview':function(v){return window.elsPreview?window.elsPreview.valid(v):isObject(v)},'els-ready':function(v){return window.elsReady?window.elsReady.valid(v):isObject(v)},'els-pricing':function(v){return window.elsPricing?window.elsPricing.valid(v):isObject(v)},'els-costs':function(v){return window.elsCosts?window.elsCosts.valid(v):Array.isArray(v)},'els-lists':isObject,'els-match':function(v){return window.elsMatch?window.elsMatch.valid(v):isObject(v)},'els-theme':function(v){return v===''||THEMES.some(function(t){return t[0]===v})},'els-sheet':function(v){return window.elsSheet?window.elsSheet.valid(v):isObject(v)},'els-order':function(v){return window.elsOrder?window.elsOrder.valid(v):isObject(v)},'els-occ':function(v){return window.elsOcc?window.elsOcc.valid(v):isObject(v)},'els-sabah':function(v){return window.elsSabah?window.elsSabah.valid(v):isObject(v)},'els-rest':function(v){return window.elsRest?window.elsRest.valid(v):isObject(v)},'els-upscale':isObject,'els-tasbih':isObject,'els-studio':function(v){return window.elsStudio?window.elsStudio.valid(v):isObject(v)}
   },PLAIN=['els-gov','elsayed-light-mode'];
   function valid(key,raw){if(!isText(raw))return false;if(PLAIN.indexOf(key)>=0)return raw.length<60;if(!CHECKS.hasOwnProperty(key))return false;try{return CHECKS[key](JSON.parse(raw))}catch(e){return false}}
   function drawBackup(){var t=load('els-backup-at',0),d=new Date(t);el('bk-msg').textContent=t?'آخر نسخة حفظتها: '+longDate(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())):'لسه ما حفظتش نسخة. لو بيانات المتصفح اتمسحت، شغلك هنا هيضيع.'}
@@ -6893,7 +6898,7 @@ render();
   ['pointerdown','keydown'].forEach(function(n){document.addEventListener(n,function f(){document.removeEventListener(n,f,true);if(st.on)wake()},true)});
   addEventListener('storage',function(e){if(e.key===KEY||e.key===null){st=read();draw()}});
   document.addEventListener('visibilitychange',tick);
-  st=read();window.elsRest={valid:valid,tick:tick};tick();draw();setInterval(tick,5000);
+  st=read();window.elsRest={valid:valid,tick:tick,sound:sound};tick();draw();setInterval(tick,5000);
 })();
 </script>
 
@@ -6933,6 +6938,47 @@ if(window.caches)caches.delete('els-upscale').catch(function(){});
     last=q.id;try{localStorage.setItem(KEY,q.id)}catch(e){}open(q);
   }
   window.elsQadr=night;check();setInterval(check,6e4);document.addEventListener('visibilitychange',check);
+})();
+</script>
+
+<script>
+/* Morning remembrance: once a day at nine, kept in the prayer times panel */
+(function(){
+  var KEY='els-sabah',FROM=9,TILL=12,TEXT='أصبحنا وأصبح الملك لله رب العالمين',on=document.getElementById('sb-on'),card=null,st;
+  function valid(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.on==='boolean'&&typeof v.rang==='string'&&typeof v.seen==='string'}
+  function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(valid(v))return v}catch(e){}return st||{on:true,rang:'',seen:''}}
+  function put(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}on.checked=st.on}
+  function day(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function make(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  function close(){if(card){card.remove();card=null;document.removeEventListener('keydown',key)}}
+  function key(e){if(e.key==='Escape')close()}
+  function show(){
+    close();card=make('div');card.id='sb-card';card.setAttribute('role','alert');
+    card.innerHTML='<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 3v7M11.500 11.500l5 5M52.500 11.500l-5 5M3 32h7M54 32h7" stroke="#ffd36b" stroke-width="3.500" stroke-linecap="round"/><path d="M17 34a15 15 0 0 1 30 0z" fill="#ffd36b"/><path d="M5 40h54" stroke="#fff3cf" stroke-width="3.500" stroke-linecap="round"/></svg>';
+    card.appendChild(make('small','','أذكار الصباح'));card.appendChild(make('b','',TEXT));
+    var row=make('div'),ok=make('button','','تمام'),w=make('a','','افتح الورد');ok.type='button';ok.onclick=close;w.href='#tools-wird';w.addEventListener('click',close);row.appendChild(ok);row.appendChild(w);card.appendChild(row);
+    document.body.appendChild(card);document.addEventListener('keydown',key);
+  }
+  function ask(){try{if('Notification'in window&&Notification.permission==='default'){var q=Notification.requestPermission();if(q&&q.catch)q.catch(function(){})}}catch(e){}}
+  function notify(){try{if('Notification'in window&&Notification.permission==='granted'){var n=new Notification('أذكار الصباح',{body:TEXT,tag:KEY});n.onclick=function(){window.focus();n.close()}}}catch(e){}}
+  function due(){var d=new Date(),h=d.getHours();st=read();return st.on&&h>=FROM&&h<TILL?day(d):''}
+  /* Rings once in one tab, then the card waits for the first tab that is looked at */
+  function fire(){
+    var t=due(),rung=false;if(!t)return false;
+    if(st.rang!==t){st.rang=t;put();rung=true;if(window.elsRest)window.elsRest.sound();if(document.hidden||!document.hasFocus())notify()}
+    if(st.seen===t||document.hidden||document.getElementById('qadr-card')||document.getElementById('rs-card'))return rung;
+    st.seen=t;put();show();return true;
+  }
+  function tick(){
+    if(document.body.classList.contains('order-view'))return;var t=due();if(!t||st.rang===t&&(st.seen===t||document.hidden))return;
+    if(!navigator.locks){fire();return}
+    navigator.locks.request(KEY,{ifAvailable:true},function(l){if(l&&fire())return new Promise(function(r){setTimeout(r,1500)})}).catch(function(){fire()});
+  }
+  on.onchange=function(){st=read();st.on=on.checked;put();if(st.on){ask();tick()}else close()};
+  document.getElementById('sb-try').onclick=function(){ask();show();if(window.elsRest)window.elsRest.sound()};
+  addEventListener('storage',function(e){if(e.key===KEY||e.key===null){st=null;st=read();on.checked=st.on}});
+  document.addEventListener('visibilitychange',tick);
+  st=read();on.checked=st.on;window.elsSabah={valid:valid,tick:tick};tick();setInterval(tick,5000);
 })();
 </script>
 
